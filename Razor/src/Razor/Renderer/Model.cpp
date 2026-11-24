@@ -27,7 +27,7 @@ namespace Razor
 		Deserialize(path);
 	}
 
-	void Model::Serialize(const std::string& path) const
+	void Model::Serialize(const FilePath& path) const
 	{
 		YamlEmitter* out = Razor::yaml_emitter_new();
 		yaml_emitter_begin_map(out);
@@ -35,21 +35,21 @@ namespace Razor
 		yaml_emitter_value_modelinfo(out, GetModelInfo());
 		yaml_emitter_end_map(out);
 
-		const std::string pathPlusExt = path + "/" + _mName + ".model";
+		const FilePath pathPlusExt = path + (_mName + ".model");
 
-		std::ofstream fOut(pathPlusExt.c_str());
+		std::ofstream fOut(static_cast<std::string>(pathPlusExt).c_str());
 		bool bFileWriteSuccessful = true;
 		std::stringstream errorStream;
 		if (!fOut)
 		{
 			bFileWriteSuccessful = false;
-			errorStream << "Failed to open " << pathPlusExt;
+			errorStream << "Failed to open " << static_cast<std::string>(pathPlusExt);
 		}
 		fOut << Razor::yaml_emitter_cstr(out);
 		if (!fOut)
 		{
 			bFileWriteSuccessful = false;
-			errorStream << "Failed to write " << pathPlusExt;
+			errorStream << "Failed to write " << static_cast<std::string>(pathPlusExt);
 		}
 		fOut.close();
 		if (!bFileWriteSuccessful)
@@ -59,17 +59,16 @@ namespace Razor
 
 	}
 
-	void Model::Deserialize(const std::string& path)
+	void Model::Deserialize(const FilePath& path)
 	{
 		Razor::YamlNode* data;
-		const std::string pathPlusExt = path;
 		try
 		{
-			data = yaml_load_file(pathPlusExt.c_str());
+			data = yaml_load_file(static_cast<std::string>(path).c_str());
 		}
 		catch (std::exception e)
 		{
-			RZ_CORE_ERROR("Model::Deserialize -> Failed to load .model file '{0}'\n	{1}", pathPlusExt, e.what());
+			RZ_CORE_ERROR("Model::Deserialize -> Failed to load .model file '{0}'\n	{1}", static_cast<std::string>(path), e.what());
 			return;
 		}
 

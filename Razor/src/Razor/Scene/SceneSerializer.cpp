@@ -13,7 +13,6 @@
 #include "../Engine.h"
 #include "../Physics/Components/BoxBody.h"
 #include "../Renderer/Font/Text.h"
-#include "../Renderer/Shaders/DefaultTextShader.h"
 
 namespace Razor
 {
@@ -474,7 +473,8 @@ namespace Razor
 			std::string textContents = yaml_as_string(yaml_get_child(TextComponent, "Text"));
 			Vector3 color = yaml_as_vec3(yaml_get_child(TextComponent, "Color"));
 			AssetKey key(yaml_as_string(yaml_get_child(TextComponent, "Font")));
-			Text textComp(*Engine::Get().GetShaderForType(typeid(DefaultTextShader).name()), textContents);
+			//TODO This is hard-coded to text shader please fix
+			Text textComp(*Engine::Get().GetShaderForID(4), textContents);
 			textComp.mFontKey = key;
 			textComp.mColor = color;
 			DeserializedEntity->AddComponent<Text>(textComp);

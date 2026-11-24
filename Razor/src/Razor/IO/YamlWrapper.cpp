@@ -432,14 +432,14 @@ namespace Razor
 
     std::string yaml_as_string(YamlNode* node) 
     {
-        if (!node) return 0;
+        if (!node) return {};
         auto impl = reinterpret_cast<YamlNodeImpl*>(node);
         try {
             impl->cache = impl->node.as<std::string>();
             return impl->cache;
         }
         catch (...) {
-            return 0;
+            return {};
         }
     }
 

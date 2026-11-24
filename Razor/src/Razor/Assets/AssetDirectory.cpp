@@ -1,13 +1,12 @@
 #include "AssetDirectory.h"
 #include "../Engine.h"
-#include "../Renderer/Shaders/DefaultMeshShader.h"
 #include "../Renderer/Font/FontLoader.h"
 #include "FilePath.h"
 #include "../Renderer/IRenderer.h"
 
 namespace Razor
 {
-	AssetDirectory::AssetDirectory(const std::string& assetFolder, Ref<IRenderer> renderer)
+	AssetDirectory::AssetDirectory(const FilePath& assetFolder, Ref<IRenderer> renderer)
 	{
 		_mRootFolder = assetFolder;
 		_mRenderer = renderer;
@@ -15,27 +14,42 @@ namespace Razor
 	AssetDirectory::~AssetDirectory()
 	{
 	}
-	void AssetDirectory::LoadModel(const std::string& assetPath)
+	void AssetDirectory::LoadModel(const FilePath& assetPath)
 	{
 		FilePath path = FilePath(_mRootFolder) + FilePath(assetPath);
 		Ref<Model> model = CreateRef<Model>(path);
 		_mRenderer->SetupMesh(model->GetModelMeshData());
-		model->SetModelShader(Engine::Get().GetShaderForType(typeid(DefaultMeshShader).name())->ID);
+		// TODO: this is a hard-code to meshShader change this
+		model->SetModelShader(AssetKey("shaders/meshShader.sdr"));
 		_mModelCache[assetPath] = AssetWrapper<Model>({ *model });
 	}
 
-	void AssetDirectory::LoadFont(const std::string& assetPath)
+	void AssetDirectory::LoadFont(const FilePath& assetPath)
 	{
-		FilePath path = FilePath(_mRootFolder) + FilePath(assetPath);
+		FilePath path = _mRootFolder + assetPath;
 		std::string pathStr = static_cast<std::string>(path);
 		Font font(Engine::Get().GetFontLoader().LoadFontMap(pathStr));
 		_mFontCache[assetPath] = AssetWrapper<Font>({font});
 	}
 
-	bool AssetDirectory::SaveModelToProject(const Model& model)
+	void AssetDirectory::LoadShader(const FilePath& assetPath)
 	{
-		model.Serialize(_mRootFolder);
+		FilePath path = _mRootFolder + assetPath;
+		Ref<Shader> shader = CreateRef<Shader>();
+		shader->Deserialize(path);
+		_mShaderCache[assetPath] = AssetWrapper<Shader>({*shader});
+	}
+
+	bool AssetDirectory::SaveModelToProject(const Model& model, const FilePath& path)
+	{
+		model.Serialize(_mRootFolder + path);
 		// Probably should have some kind of error handling here what happens if the serialization fails
+		return true;
+	}
+
+	bool AssetDirectory::SaveShaderToProject(const Shader& shader, const FilePath& path) {
+		shader.Serialize(_mRootFolder + path);
+		LoadShader(path);
 		return true;
 	}
 }

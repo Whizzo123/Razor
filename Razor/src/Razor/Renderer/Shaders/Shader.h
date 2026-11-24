@@ -8,47 +8,16 @@
 
 namespace Razor
 {
-
-	template<typename T>
-	struct ShaderParameter
-	{
-		ShaderParameter(std::string Name, T Value) : UniformName(Name), UniformValue(Value) {}
-		std::string UniformName;
-		T UniformValue;
-	};
-
-	class IShaderParameterArray
-	{
-
-	};
-
-	template<typename T>
-	class ShaderParameterArray : public IShaderParameterArray
-	{
-	public:
-
-		void AddParameter(ShaderParameter<T> Parameter)
-		{
-			ParameterArray.push_back(Parameter);
-		}
-
-		std::vector<ShaderParameter<T>> GetParameters()
-		{
-			return ParameterArray;
-		}
-	private:
-		std::vector<ShaderParameter<T>> ParameterArray;
-	};
+	class FilePath;
 
 	class Shader
 	{
 	public:
-		Shader(){};
+		Shader();
+		Shader(const std::string& vertexShader, const std::string& fragmentShader);
 		virtual ~Shader() {};
 
-		virtual void Setup(CameraInfo* CamInfo, Matrix4 model, MaterialData Mat, std::shared_ptr<std::vector<Light*>> Light);
-
-		unsigned int ID;
+		unsigned int mId;
 
 		unsigned int GetUniformLocation(std::string Name);
 
@@ -61,28 +30,14 @@ namespace Razor
 
 		void SetBool(std::string Name, bool Value);
 
-	public:
-		/*template<typename T>
-		void AddParameter(ShaderParameter<T> Parameter)
-		{
-			const char* TypeName = typeid(T).name();
-			std::shared_ptr <ShaderParameter<T>> ParameterArray;
-			if (ShaderParameterTypes.find(TypeName) == ShaderParameterTypes.end())
-			{
-				ParameterArray = GetParameterArray<T>();
-			}
-			else
-			{
-				ParameterArray = CreateNewParameterArray<T>();
-			}
-			ParameterArray->AddParameter<T>(Parameter);
-		}*/
-		
-		uint8_t NextShaderParameterType = 0;
+		bool Serialize(const FilePath& path) const;
+		bool Deserialize(const FilePath& path);
 
 	private:
-		std::unordered_map < const char*, std::shared_ptr<IShaderParameterArray>> ShaderParameterArrays{};
-		std::unordered_map<const char*, uint8_t> ShaderParameterTypes;
+
+		bool Compile();
+		std::string _mVertexShaderFile;
+		std::string _mFragmentShaderFile;
 	};
 
 }

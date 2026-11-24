@@ -385,7 +385,7 @@ namespace Razor
     void OpenGLRenderer::RenderText(Text& text, Font& font)
     {
         // activate corresponding render state	
-        UseShader(text.mShader.ID);
+        UseShader(text.mShader.mId);
         text.mShader.SetVec3("textColor", Vector3 {text.mColor.X, text.mColor.Y, text.mColor.Z});
         glActiveTexture(GL_TEXTURE0);
         glBindVertexArray(text.mVao);

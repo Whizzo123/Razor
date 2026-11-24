@@ -127,9 +127,9 @@ namespace EdgeEditor
 		// ImageButton uses the texture pointer as the ID; with nullptr all buttons share ID 0.
 		if (Razor::RazorImGui::Button(label.c_str()))
 		{
-			if (!file.IsDir())
+			std::filesystem::path fsPath(static_cast<std::string>(file));
+			if (!std::filesystem::is_directory(fsPath))
 			{
-				std::filesystem::path fsPath(static_cast<std::string>(file));
 				// strip ".proj" — ProjectSerializer::Deserialize appends it
 				if (fsPath.extension() == ".proj")
 					fsPath.replace_extension("");

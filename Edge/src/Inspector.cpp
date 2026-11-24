@@ -69,7 +69,7 @@ namespace EdgeEditor
 			if (Razor::RazorImGui::Button("Text Component"))
 			{
 				std::string text = "Text";
-				Storage->SelectedEntity->AddComponent<Razor::Text>(*Razor::Engine::Get().GetShaderForType(typeid(Razor::DefaultTextShader).name()), text);
+				Storage->SelectedEntity->AddComponent<Razor::Text>(*Razor::Engine::Get().GetShaderForID(4), text);
 			}
 			for (const auto& component : Engine.GetScriptInterface().GetComponentTypes())
 			{

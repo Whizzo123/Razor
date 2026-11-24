@@ -4,6 +4,7 @@
 #include "Textures/Texture.h"
 #include "../Utils/Vector3.h"
 #include "../Utils/Vector2.h"
+#include "../Assets/AssetKey.h"
 
 struct aiScene;
 struct aiNode;
@@ -66,7 +67,7 @@ namespace Razor
 	struct Material
 	{
 		std::vector<MaterialData> Materials;
-		uint8_t ShaderID;
+		AssetKey mShader;
 	};
 
 	struct ModelInfo
@@ -86,8 +87,8 @@ namespace Razor
 		std::vector<MeshData::Texture> LoadMaterialTextures(aiMaterial* Mat, TextureType Type, std::string TypeName);
 		unsigned int LoadMaterialParam(aiMaterial* Mat);
 		unsigned int TextureFromFile(const char* Path);
-		std::vector<MaterialData> GetMaterialsForModel() { return Materials_Loaded; };
-		void SetModelShader(uint8_t ID) { Info.ModelMaterial.ShaderID = ID; }
+		std::vector<MaterialData> GetMaterialsForModel() { return Materials_Loaded; }
+		void SetModelShader(AssetKey shader) { Info.ModelMaterial.mShader = shader; }
 		Material& GetMaterial() { return Info.ModelMaterial; }
 
 		std::vector<MeshData>& GetModelMeshData();
@@ -100,14 +101,14 @@ namespace Razor
 		*
 		* @param path The path which we will save the YAML file to
 		*/
-		void Serialize(const std::string& path) const;
+		void Serialize(const FilePath& path) const;
 	private:
 		/**
 		* Deserialize a Model object from the provided path
 		*
 		* @param path The path which we will load the YAML file from
 		*/
-		void Deserialize(const std::string& path);
+		void Deserialize(const FilePath& path);
 		std::vector<MeshData::Texture> Textures_Loaded;
 		std::vector<MaterialData> Materials_Loaded;
 		std::string Directory;

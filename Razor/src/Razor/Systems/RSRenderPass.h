@@ -9,9 +9,8 @@ namespace Razor
 	{
 		
 		public:
-			RSRenderPass(Ref<Razor::Scene> Scene, std::shared_ptr<IRenderer> EngineRenderer, std::unordered_map<uint8_t, std::shared_ptr<Shader>>& IDToShaderMap,
-				std::unordered_map<std::string, std::shared_ptr<Shader>> shaderNameMap)
-				: RenderSystem(Scene), _mShaderNameMap(shaderNameMap)
+			RSRenderPass(Ref<Razor::Scene> Scene, std::shared_ptr<IRenderer> EngineRenderer, std::unordered_map<uint8_t, std::shared_ptr<Shader>>& IDToShaderMap)
+				: RenderSystem(Scene)
 			{
 				SystemRenderStage = RenderStage::RENDER_STAGE_RENDER;
 				Renderer = EngineRenderer;

@@ -6,66 +6,19 @@
 #include "../Core.h"
 #include "../Renderer/Model.h"
 #include "../Renderer/Font/Font.h"
+#include "../Renderer/Shaders/Shader.h"
+#include "AssetKey.h"
+#include "AssetWrapper.h"
 
 
 namespace Razor
 {
 	class IRenderer;
-	
-	struct AssetKey
-	{
-		AssetKey() : key(std::string()) {}
-		AssetKey(const std::string& assetPath) : key(assetPath)
-		{
-			
-		}
-
-		bool operator==(const AssetKey& other) const
-		{
-			return key == other.key;
-		}
-		
-		std::string GetKey() const
-		{
-			return key;
-		}
-
-		operator bool() const
-		{
-			return !key.empty();
-		}
-
-	private:
-		std::string key;
-
-		friend class AssetDirectory;
-	};
-
-	struct AssetKeyHash
-	{
-		size_t operator()(const AssetKey& key) const noexcept
-		{
-			return std::hash<std::string>()(key.GetKey());
-		}
-	};
-
-	struct AssetKeyEqual
-	{
-		bool operator()(AssetKey const& lhs, AssetKey const& rhs) const noexcept {
-			return lhs.GetKey() == rhs.GetKey() && lhs.GetKey() == rhs.GetKey();
-		}
-	};
-
-	template<typename T>
-	struct AssetWrapper
-	{
-		T asset;
-	};
 
 	class RAZOR_API AssetDirectory
 	{
 	public:
-		AssetDirectory(const std::string& assetFolder, Ref<IRenderer> renderer);
+		AssetDirectory(const FilePath& assetFolder, Ref<IRenderer> renderer);
 		~AssetDirectory();
 
 		template<typename T> 
@@ -79,7 +32,7 @@ namespace Razor
 			{
 				if (_mModelCache.find(requestkey) == _mModelCache.end())
 				{
-					LoadModel(requestkey.key);
+					LoadModel(requestkey.GetKey());
 				}
 				return &(_mModelCache[requestkey]);
 			} 
@@ -87,9 +40,17 @@ namespace Razor
 			{
 				if(_mFontCache.find(requestkey) == _mFontCache.end())
 				{
-					LoadFont(requestkey.key);
+					LoadFont(requestkey.GetKey());
 				}
 				return &(_mFontCache[requestkey]);
+			}
+			else if constexpr (std::is_same_v<T, Shader>)
+			{
+				if (_mShaderCache.find(requestkey) == _mShaderCache.end())
+				{
+					LoadShader(requestkey.GetKey());
+				}
+				return &(_mShaderCache[requestkey]);
 			}
 			return nullptr;
 		}
@@ -98,7 +59,8 @@ namespace Razor
 		
 		std::string GetRootFolder() const { return _mRootFolder; }
 
-		bool SaveModelToProject(const Model& model);
+		bool SaveModelToProject(const Model& model, const FilePath& path);
+		bool SaveShaderToProject(const Shader& shader, const FilePath& path);
 
 	private:
 
@@ -106,14 +68,16 @@ namespace Razor
 
 		std::vector<AssetKey> ProcessDirectory(const std::string& directoryPath);
 
-		void LoadModel(const std::string& assetPath);
-		void LoadFont(const std::string& assetPath);
+		void LoadModel(const FilePath& assetPath);
+		void LoadFont(const FilePath& assetPath);
+		void LoadShader(const FilePath& assetPath);
 
 	private:
-		std::string _mRootFolder;
+		FilePath _mRootFolder;
 
 		std::unordered_map<AssetKey, AssetWrapper<Model>, AssetKeyHash> _mModelCache;
 		std::unordered_map<AssetKey, AssetWrapper<Font>, AssetKeyHash> _mFontCache;
+		std::unordered_map<AssetKey, AssetWrapper<Shader>, AssetKeyHash> _mShaderCache;
 		Ref<IRenderer> _mRenderer;
 	};
 }
