@@ -54,14 +54,15 @@ namespace Razor
 				continue;
 			}
 			// TODO probably should also rely on a material
-			Renderer->UseShader(EntityText.mShader.mId);
+			AssetWrapper<Shader>* shader = Engine::Get().GetAssetDirectory()->ProcessRequest<Razor::Shader>(EntityText.mShader);
+			Renderer->UseShader(shader->asset.mId);
 			if (data.mEntityRenderProperties.Properties.find(EntityToRender) == data.mEntityRenderProperties.Properties.end() || data.mEntityRenderProperties.Properties[EntityToRender].GetNumberOfSlots() == 0)
 			{
 				continue;
 			}
 			ShaderPropertySlot& Slot = data.mEntityRenderProperties.Properties[EntityToRender].GetPropertySlot(0);
 			
-			HandleProperties(Slot, CreateRef<Shader>(EntityText.mShader));
+			HandleProperties(Slot, CreateRef<Shader>(shader->asset));
 
 			EntityText.mPosition = {EntityTransform.Position.X, EntityTransform.Position.Y};
 			Renderer->RenderText(EntityText, Font->asset);

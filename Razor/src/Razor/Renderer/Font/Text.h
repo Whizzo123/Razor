@@ -10,7 +10,7 @@ namespace Razor
     class RAZOR_API Text
     {
     public:
-        Text(Shader& shader, const std::string& text);
+        Text(AssetKey shader, const std::string& text);
         ~Text();
 
         const std::string& GetText() { return _mText; }
@@ -21,7 +21,7 @@ namespace Razor
         Vector2 mPosition;
         float mScale;
         Vector3 mColor;
-        Shader& mShader;
+        AssetKey mShader;
         AssetKey mFontKey;
     private:
         std::string _mText;

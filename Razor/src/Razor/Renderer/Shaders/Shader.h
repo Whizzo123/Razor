@@ -2,6 +2,7 @@
 
 #include "../IRenderer.h"
 
+#include <optional>
 #include <vector>
 #include <memory>
 #include <unordered_map>
@@ -31,11 +32,11 @@ namespace Razor
 		void SetBool(std::string Name, bool Value);
 
 		bool Serialize(const FilePath& path) const;
-		bool Deserialize(const FilePath& path);
+		bool Deserialize(const FilePath& path, std::optional<std::string> assetRootPath = std::nullopt);
 
 	private:
 
-		bool Compile();
+		bool Compile(std::optional<std::string> rootPath = std::nullopt);
 		std::string _mVertexShaderFile;
 		std::string _mFragmentShaderFile;
 	};

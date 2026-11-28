@@ -36,7 +36,7 @@ namespace Razor
 	{
 		FilePath path = _mRootFolder + assetPath;
 		Ref<Shader> shader = CreateRef<Shader>();
-		shader->Deserialize(path);
+		shader->Deserialize(path, std::optional<std::string>(_mRootFolder.ToString() + "/"));
 		_mShaderCache[assetPath] = AssetWrapper<Shader>({*shader});
 	}
 

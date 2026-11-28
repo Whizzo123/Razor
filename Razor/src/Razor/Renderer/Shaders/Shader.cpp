@@ -72,7 +72,7 @@ namespace Razor
         return true;
     }
 
-    bool Shader::Deserialize(const FilePath& path) {
+    bool Shader::Deserialize(const FilePath& path, std::optional<std::string> assetRootPath) {
         YamlNode* data = yaml_load_file(static_cast<std::string>(path).c_str());
         if (!data) 
         {
@@ -86,11 +86,11 @@ namespace Razor
         if (YamlNode* fragment = yaml_get_child(data, "Fragment")) {
             _mFragmentShaderFile = yaml_as_string(fragment);
         }
-        return Compile();
+        return Compile(assetRootPath);
     } 
 
-    bool Shader::Compile() {
-        Scope<unsigned int> program = ShaderReader::CreateShaderProgram(_mVertexShaderFile, _mFragmentShaderFile);
+    bool Shader::Compile(std::optional<std::string> rootPath) {
+        Scope<unsigned int> program = ShaderReader::CreateShaderProgram(rootPath.value_or("") + _mVertexShaderFile, rootPath.value_or("") + _mFragmentShaderFile);
 
         if (!program) {
 			mId = 0;

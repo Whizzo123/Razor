@@ -42,6 +42,8 @@ namespace Razor
 			return _mPath;
 		}
 
+		const std::string& ToString() const;
+
 		std::string GetName() const;
 
 		bool IsDir() const;

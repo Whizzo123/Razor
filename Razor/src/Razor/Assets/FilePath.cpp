@@ -60,6 +60,10 @@ namespace Razor
 		}
 	}
 
+	const std::string& FilePath::ToString() const {
+		return _mPath;
+	}
+
 	std::string FilePath::GetExeDirectory() {
 		std::string dir;
 #if defined(RZ_PLATFORM_WINDOWS)
