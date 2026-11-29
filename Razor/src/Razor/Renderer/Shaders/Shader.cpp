@@ -66,17 +66,17 @@ namespace Razor
         yaml_emitter_key(out, "Fragment");
         yaml_emitter_value_string(out, _mFragmentShaderFile.c_str());
         yaml_emitter_end_map(out);
-        std::ofstream fOut(static_cast<std::string>(path).c_str());
+        std::ofstream fOut(path.ToString().c_str());
         fOut << yaml_emitter_cstr(out);
         fOut.close();
         return true;
     }
 
     bool Shader::Deserialize(const FilePath& path, std::optional<std::string> assetRootPath) {
-        YamlNode* data = yaml_load_file(static_cast<std::string>(path).c_str());
+        YamlNode* data = yaml_load_file(path.ToString().c_str());
         if (!data) 
         {
-            RZ_ERROR("Shader::Deserialize -> failed to load shader file at: {0}", static_cast<std::string>(path));
+            RZ_ERROR("Shader::Deserialize -> failed to load shader file at: {0}", path.ToString());
             return false;
         }
 
