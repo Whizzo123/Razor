@@ -135,6 +135,7 @@ namespace Razor
 
     void OpenGLRenderer::UseShader(uint32_t ShaderProgramId)
     {
+        //TODO: RZ-115 - Add throttling to this log as it will print every time we attempt to use it
         if (!glIsProgram(ShaderProgramId)) {
             RZ_CORE_ERROR("Passed id: {0} is not a shader program", ShaderProgramId);
             return;

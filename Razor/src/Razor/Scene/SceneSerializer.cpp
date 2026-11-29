@@ -476,7 +476,6 @@ namespace Razor
 			AssetKey shader(yaml_as_string(yaml_get_child(TextComponent, "Shader")));
 			Vector3 color = yaml_as_vec3(yaml_get_child(TextComponent, "Color"));
 			AssetKey key(yaml_as_string(yaml_get_child(TextComponent, "Font")));
-			//TODO This is hard-coded to text shader please fix
 			Text textComp(shader, textContents);
 			textComp.mFontKey = key;
 			textComp.mColor = color;
