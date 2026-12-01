@@ -1,12 +1,12 @@
 #include "Shader.h"
 
-#include <glad/glad.h>
-#include <GLFW/glfw3.h>
 #include "../../Utils/Vector3.h"
 #include "../../Utils/Matrix4.h"
 #include "../../ShaderReader.h"
 #include "../../Assets/FilePath.h"
 #include "../../IO/YamlWrapper.h"
+#include "../../Engine.h"
+#include "../IRenderer.h"
 #include "../../Log.h"
 #include <string>
 
@@ -22,40 +22,30 @@ namespace Razor
             RZ_CORE_ERROR("Shader::Shader -> Failed to compile shader program");
         }
     }
-    // TODO we need to move these gl functions inside the Renderer and call them can't have lib specific calls here
-    unsigned int Shader::GetUniformLocation(std::string Name)
+
+    void Shader::SetInt(std::string name, int value)
     {
-        return glGetUniformLocation(mId, Name.c_str());
+        Engine::Get().GetRenderer()->SetInt(mId, name, value);
     }
 
-    void Shader::SetInt(std::string Name, int Value)
+    void Shader::SetMat4Float(std::string name, Matrix4 value)
     {
-        unsigned int Loc = GetUniformLocation(Name);
-        glUniform1i(Loc, Value);
+        Engine::Get().GetRenderer()->SetMat4Float(mId, name, value);
     }
 
-    void Shader::SetMat4Float(std::string Name, Matrix4 Value)
+    void Shader::SetVec3(std::string name, Vector3 value)
     {
-        unsigned int Loc = GetUniformLocation(Name);
-        glUniformMatrix4fv(Loc, 1, false, Value.GetValuePtr());
+        Engine::Get().GetRenderer()->SetVec3(mId, name, value);
     }
 
-    void Shader::SetVec3(std::string Name, Vector3 Value)
+    void Shader::SetFloat(std::string name, float value)
     {
-        unsigned int Loc = GetUniformLocation(Name);
-        glUniform3f(Loc, Value.X, Value.Y, Value.Z);
+        Engine::Get().GetRenderer()->SetFloat(mId, name, value);
     }
 
-    void Shader::SetFloat(std::string Name, float Value)
+    void Shader::SetBool(std::string name, bool value)
     {
-        unsigned int Loc = GetUniformLocation(Name);
-        glUniform1f(Loc, Value);
-    }
-
-    void Shader::SetBool(std::string Name, bool Value)
-    {
-        unsigned int Loc = GetUniformLocation(Name);
-        glUniform1i(Loc, Value);
+        Engine::Get().GetRenderer()->SetBool(mId, name, value);
     }
 
     bool Shader::Serialize(const FilePath& path) const {

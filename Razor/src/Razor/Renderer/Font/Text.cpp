@@ -1,5 +1,6 @@
 #include "Text.h"
 #include "../../Engine.h"
+#include "../IRenderer.h"
 
 namespace Razor
 {

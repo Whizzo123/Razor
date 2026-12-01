@@ -4,6 +4,8 @@
 #include "../../Utils/Vector2.h"
 #include "../../Utils/Vector3.h"
 #include "../Shaders/Shader.h"
+#include "../../Assets/AssetKey.h"
+#include "../../Core.h"
 #include <map>
 namespace Razor
 {

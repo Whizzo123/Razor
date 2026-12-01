@@ -2,6 +2,7 @@
 #include "Log.h"
 #include "Engine.h"
 #include "Renderer/Shaders/Shader.h"
+#include "Renderer/IRenderer.h"
 
 namespace Razor
 {

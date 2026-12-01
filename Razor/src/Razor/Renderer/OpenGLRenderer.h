@@ -23,7 +23,6 @@ namespace Razor
 		void SetStencilOperation(EStencilAction StencilFailAction, EStencilAction DepthFailAction, EStencilAction SDPassAction) override;
 		void SetStencilFunction(EStencilFunc Function, unsigned int Ref, unsigned int Mask) override;
 		void EnableStencilWriting(bool bEnable) override;
-		CameraInfo GetCameraInfo() override;
 		void DrawMesh(RendererInfo Info) override;
 		void DrawLine(const DebugLine& line) override;
 		void DrawTriangle(const DebugTriangle& triangle) override;
@@ -185,6 +184,18 @@ namespace Razor
 		void SetupMesh(std::vector<MeshData>& meshes) override;
 
 		bool LogContext(const std::string& location) override;
+
+		unsigned int GetUniformLocation(uint32_t programId, std::string name) override;
+
+		void SetInt(uint32_t programId, std::string name, int value) override;
+
+		void SetMat4Float(uint32_t programId, std::string name, Matrix4 value) override;
+
+		void SetVec3(uint32_t programId, std::string name, Vector3 value) override;
+
+		void SetFloat(uint32_t programId, std::string name, float value) override;
+
+		void SetBool(uint32_t programId, std::string name, bool value) override;
 	private:
 		GLenum Translate(EStencilAction StencilAction);
 		GLenum Translate(EStencilFunc StencilFunction);
