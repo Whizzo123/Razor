@@ -103,7 +103,7 @@ namespace EdgeEditor
 
 				if (bIsDirectory || (filePath.extension() == ".proj"))
 				{
-					fileNames.push_back({ Razor::FilePath(filePath.string()), bIsDirectory });
+					fileNames.push_back({ Razor::FilePath(filePath.string())});
 				}
 			}
 		}

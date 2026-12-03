@@ -226,8 +226,8 @@ namespace Razor
 			_mLoadedProject = nullptr;
 			return false;
 		}
-		_mBridgeAssembly = _mScriptInterface->LoadAssembly(projectFolder.value() + FilePath(_mLoadedProject->m_DllDirectory, true), "Razor-ScriptBridge.dll", true);
-		_mGameAssembly = _mScriptInterface->LoadAssembly(projectFolder.value() + FilePath(_mLoadedProject->m_DllDirectory, true), _mLoadedProject->m_ProjectName + ".dll", false);
+		_mBridgeAssembly = _mScriptInterface->LoadAssembly(projectFolder.value() + FilePath(_mLoadedProject->m_DllDirectory), "Razor-ScriptBridge.dll", true);
+		_mGameAssembly = _mScriptInterface->LoadAssembly(projectFolder.value() + FilePath(_mLoadedProject->m_DllDirectory), _mLoadedProject->m_ProjectName + ".dll", false);
 
 		if (!_mBridgeAssembly || !_mGameAssembly)
 		{
@@ -243,7 +243,7 @@ namespace Razor
 			ProjectSerializer::Serialize(projectFolder.value(), _mLoadedProject);
 		}
 		*mCurrentScene = std::move(*mainScene);
-		_mAssetDirectory = CreateRef<AssetDirectory>(projectFolder.value() + FilePath(_mLoadedProject->m_AssetDirectory, true), mRenderer);
+		_mAssetDirectory = CreateRef<AssetDirectory>(projectFolder.value() + FilePath(_mLoadedProject->m_AssetDirectory), mRenderer);
 
 		return true;
 	}

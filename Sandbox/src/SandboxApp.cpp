@@ -39,7 +39,7 @@ void Sandbox::Run()
 	_mGamePipelineConfig.push_back(Razor::RenderStageConfig{ Razor::RenderStage::RENDER_STAGE_RENDER, std::vector<const char*> { typeid(Razor::RSRenderPass).name() } });
 
 
-	Razor::FilePath projPath(Razor::FilePath::GetExeDirectory() + "Sandbox");
+	Razor::FilePath projPath(Razor::FilePath::GetExeDirectory() + "/Sandbox");
 	Engine.LoadProject(projPath);
 	Engine.RuntimeStart();
 	while (!Engine.ShouldEngineClose())

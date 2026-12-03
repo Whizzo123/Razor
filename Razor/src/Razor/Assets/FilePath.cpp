@@ -4,18 +4,18 @@
 namespace Razor
 {
 	FilePath::FilePath()
-		: _mPath(std::string()), mbIsDirectory(false) {
+		: _mPath(std::string()) {
 	
 	}
 
-	FilePath::FilePath(const std::string& path, bool bIsDirectory)
-		: _mPath(path), mbIsDirectory(bIsDirectory) {
+	FilePath::FilePath(const std::string& path)
+		: _mPath(path) {
 
 		Sanitize(_mPath);
 	}
 
 	FilePath::FilePath(FilePath& other)
-		: _mPath(other._mPath), mbIsDirectory(other.mbIsDirectory) {
+		: _mPath(other._mPath) {
 	}
 
 	FilePath::~FilePath() {}
@@ -30,13 +30,13 @@ namespace Razor
 	}
 
 	bool FilePath::IsDir() const {
-		return mbIsDirectory;
+		return std::filesystem::is_directory(std::filesystem::path(_mPath));
 	}
 
 	std::optional<FilePath> FilePath::GetParent() const {
 		size_t pos = _mPath.find_last_of('/');
 		if (pos != std::string::npos) {
-			return FilePath(_mPath.substr(0, pos), true);
+			return FilePath(_mPath.substr(0, pos));
 		}
 		return std::nullopt;
 	}

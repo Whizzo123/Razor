@@ -93,7 +93,16 @@ add_custom_command(TARGET Sandbox POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_directory
         "${DEPS_DIR}"
         "$<TARGET_FILE_DIR:Sandbox>/SDK"
-    COMMENT "Copying Razor SDK to Sandbox output directory"
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+        "${CMAKE_CURRENT_SOURCE_DIR}/assets"
+        "$<TARGET_FILE_DIR:Sandbox>/assets"
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+        "${CMAKE_CURRENT_SOURCE_DIR}/scripts"
+        "$<TARGET_FILE_DIR:Sandbox>/scripts"
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        "${CMAKE_CURRENT_SOURCE_DIR}/Sandbox.proj"
+        "$<TARGET_FILE_DIR:Sandbox>/Sandbox.proj"
+    COMMENT "Copying required files/folders to Sandbox output directory"
 )
 
 set_target_properties(Sandbox PROPERTIES

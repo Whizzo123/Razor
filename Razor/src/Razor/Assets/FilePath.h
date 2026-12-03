@@ -12,7 +12,7 @@ namespace Razor
 
 	public:
 		FilePath();
-		FilePath(const std::string& path, bool bIsDirectory = false);
+		FilePath(const std::string& path);
 		FilePath(FilePath& other);
 		~FilePath();
 
@@ -20,15 +20,12 @@ namespace Razor
 
 		FilePath operator+(const FilePath& other) const
 		{
-			// TODO: This should not just be user-defined but have some actual checks involved
-			bool bIsDirectory = IsDir() && other.IsDir();
-			return FilePath(_mPath + "/" + other._mPath, bIsDirectory);
+			return FilePath(_mPath + "/" + other._mPath);
 		}
 
 		void operator+=(const FilePath& other)
 		{
 			_mPath = _mPath + "/" + other._mPath;
-			mbIsDirectory = mbIsDirectory && other.mbIsDirectory;
 		}
 
 		std::optional<FilePath> GetParent() const;
@@ -53,7 +50,6 @@ namespace Razor
 	private:
 		void Sanitize(std::string& path);
 		std::string _mPath;
-		bool mbIsDirectory;
 	};
 }
 
