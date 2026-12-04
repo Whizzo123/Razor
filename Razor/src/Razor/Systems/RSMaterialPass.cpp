@@ -3,6 +3,7 @@
 #include "../Engine.h"
 #include "../Renderer/Debug/DebugLine.h"
 #include "../Renderer/Debug/DebugTriangle.h"
+#include "../Assets/AssetDirectory.h"
 
 namespace Razor
 {

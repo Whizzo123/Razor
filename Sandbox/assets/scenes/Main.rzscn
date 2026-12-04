@@ -16,6 +16,7 @@ Entities:
                 Data: 0
     Text:
       Text: 0
+      Shader: shaders/textShader.sdr
       Font: fonts/Roboto-Light.ttf
       Color: [1, 1, 1]
   - Entity: 5
@@ -130,6 +131,7 @@ Entities:
                 Data: 0
     Text:
       Text: 0
+      Shader: shaders/textShader.sdr
       Font: fonts/Roboto-Light.ttf
       Color: [1, 1, 1]
 Systems:

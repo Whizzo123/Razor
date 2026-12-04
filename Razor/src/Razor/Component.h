@@ -6,7 +6,7 @@
 #include <memory>
 #include "IO/RazorIO.h"
 #include "Renderer/Model.h"
-#include "Assets/AssetDirectory.h"
+#include "Assets/AssetKey.h"
 #include "Utils/Quaternion.h"
 #include "Utils/Vector3.h"
 #include "Utils/Matrix4.h"

@@ -13,7 +13,6 @@
 #include "../Engine.h"
 #include "../Physics/Components/BoxBody.h"
 #include "../Renderer/Font/Text.h"
-#include "../Renderer/Shaders/DefaultTextShader.h"
 
 namespace Razor
 {
@@ -190,6 +189,8 @@ namespace Razor
 			Text& text = InEntity.GetComponent<Text>();
 			yaml_emitter_key(Out, "Text");
 			yaml_emitter_value_string(Out, text.GetText().c_str());
+			yaml_emitter_key(Out, "Shader");
+			yaml_emitter_value_string(Out, text.mShader.GetKey().c_str());
 			yaml_emitter_key(Out, "Font");
 			yaml_emitter_value_string(Out, text.mFontKey.GetKey().c_str());
 			yaml_emitter_key(Out, "Color");
@@ -472,9 +473,10 @@ namespace Razor
 		if (TextComponent)
 		{
 			std::string textContents = yaml_as_string(yaml_get_child(TextComponent, "Text"));
+			AssetKey shader(yaml_as_string(yaml_get_child(TextComponent, "Shader")));
 			Vector3 color = yaml_as_vec3(yaml_get_child(TextComponent, "Color"));
 			AssetKey key(yaml_as_string(yaml_get_child(TextComponent, "Font")));
-			Text textComp(*Engine::Get().GetShaderForType(typeid(DefaultTextShader).name()), textContents);
+			Text textComp(shader, textContents);
 			textComp.mFontKey = key;
 			textComp.mColor = color;
 			DeserializedEntity->AddComponent<Text>(textComp);

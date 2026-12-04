@@ -9,7 +9,7 @@
 namespace EdgeEditor {
 
 bool ProjectCreator::Create(const Razor::FilePath& projectDir) {
-    static Razor::FilePath templateDir("template", true);
+    static Razor::FilePath templateDir("template");
     std::string projectName = projectDir.GetName();
 
     bool ret = true;
@@ -19,15 +19,19 @@ bool ProjectCreator::Create(const Razor::FilePath& projectDir) {
         return false;
     }
     // assets folder
-    if (!CreateDirectory(projectDir + Razor::FilePath("assets", true))) {
+    if (!CreateDirectory(projectDir + Razor::FilePath("assets"))) {
+        return false;
+    }
+    // scenes folder
+    if (!CreateDirectory(projectDir + Razor::FilePath("assets/scenes"))) {
         return false;
     }
     // scripts folder
-    if (!CreateDirectory(projectDir + Razor::FilePath("scripts", true))) {
+    if (!CreateDirectory(projectDir + Razor::FilePath("scripts"))) {
         return false;
     }
     // src folder
-    if (!CreateDirectory(projectDir + Razor::FilePath("src", true))) {
+    if (!CreateDirectory(projectDir + Razor::FilePath("src"))) {
         return false;
     }
     // TODO all paths should resolve to executable directory i.e all folders we access template, SDK, config should all live within the executable directory we can still have them in source just
@@ -38,6 +42,7 @@ bool ProjectCreator::Create(const Razor::FilePath& projectDir) {
     Razor::FilePath generateBatFilePath = projectDir + Razor::FilePath("scripts/GenerateProjects.bat");
     Razor::FilePath generateShFilePath = projectDir + Razor::FilePath("scripts/GenerateProjects.sh");
     Razor::FilePath srcFilePath = projectDir + Razor::FilePath("src/" + projectName + ".cpp");
+    Razor::FilePath sceneFilePath = projectDir + Razor::FilePath("assets/scenes/Main.rzscn");
 
     // .proj
     ret |= CopyFile(templateDir + Razor::FilePath("project/Template.proj"), projectFilePath);
@@ -49,6 +54,7 @@ bool ProjectCreator::Create(const Razor::FilePath& projectDir) {
     ret |= CopyFile(templateDir + Razor::FilePath("project/scripts/GenerateProjects.sh"), generateShFilePath);
 
     ret |= CopyFile(templateDir + Razor::FilePath("project/src/TemplateApp.cpp"), srcFilePath);
+    ret |= CopyFile(templateDir + Razor::FilePath("project/assets/scenes/Main.rzscn"), sceneFilePath);
 
     //Replacement part
     ret |= Replace(projectFilePath, "@ProjectName", projectName);

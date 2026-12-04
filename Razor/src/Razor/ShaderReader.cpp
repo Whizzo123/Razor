@@ -2,6 +2,7 @@
 #include "Log.h"
 #include "Engine.h"
 #include "Renderer/Shaders/Shader.h"
+#include "Renderer/IRenderer.h"
 
 namespace Razor
 {
@@ -11,7 +12,7 @@ namespace Razor
 
     std::string ShaderReader::ReadInShader(const std::string& shaderName)
     {
-        std::ifstream t("Edge/resources/shaders/" + shaderName);
+        std::ifstream t(shaderName);
         std::stringstream buffer;
         buffer << t.rdbuf();
         return buffer.str();

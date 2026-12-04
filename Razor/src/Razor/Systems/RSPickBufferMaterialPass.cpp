@@ -1,4 +1,5 @@
 #include "RSPickBufferMaterialPass.h"
+#include "../Assets/AssetDirectory.h"
 #include "../Component.h"
 #include "../Engine.h"
 

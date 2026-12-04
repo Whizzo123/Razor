@@ -1,0 +1,2 @@
+Vertex: shaders/lightvertex.vert
+Fragment: shaders/lightfragment.frag
