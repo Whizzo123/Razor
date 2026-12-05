@@ -33,7 +33,7 @@ namespace Razor
 				}
 				ShaderPropertySlot& Slot = data.mEntityRenderProperties.Properties[EntityToRender].GetPropertySlot(Child.MaterialId);
 				
-				HandleProperties(Slot, CreateRef<Shader>(shader->asset));
+				HandleProperties(Slot, shader);
 
 				Renderer->DrawMesh({ Child });
 			}
@@ -62,7 +62,7 @@ namespace Razor
 			}
 			ShaderPropertySlot& Slot = data.mEntityRenderProperties.Properties[EntityToRender].GetPropertySlot(0);
 			
-			HandleProperties(Slot, CreateRef<Shader>(shader->asset));
+			HandleProperties(Slot, shader);
 
 			EntityText.mPosition = {EntityTransform.Position.X, EntityTransform.Position.Y};
 			Renderer->RenderText(EntityText, Font->asset);
@@ -70,9 +70,10 @@ namespace Razor
 			data.mEntityRenderProperties.Properties[EntityToRender].Clear();
 		}
 
-		Ref<Shader> defaultShader = ShaderMap[1];
+		
 		if (data.mDebugLineProperties.size() > 0) {
-			Renderer->UseShader(defaultShader->mId);
+			AssetWrapper<Shader>* defaultShader = Engine::Get().GetAssetDirectory()->ProcessRequest<Shader>(AssetKey("shaders/meshShader.sdr"));
+			Renderer->UseShader(defaultShader->asset.mId);
 			HandleProperties(data.mDebugLineProperties[0].GetPropertySlot(0), defaultShader);
 			for (size_t i = 0; i < data.mDebugLines.size(); i++)
 			{
@@ -83,18 +84,19 @@ namespace Razor
 		
 		for (size_t i = 0; i < data.mDebugTriangles.size(); i++)
 		{
-			Renderer->UseShader(defaultShader->mId);
+			AssetWrapper<Shader>* defaultShader = Engine::Get().GetAssetDirectory()->ProcessRequest<Shader>(AssetKey("shaders/meshShader.sdr"));
+			Renderer->UseShader(defaultShader->asset.mId);
 			HandleProperties(data.mDebugTriangleProperties[i].GetPropertySlot(0), defaultShader);
 			Renderer->DrawTriangle(data.mDebugTriangles[i]);
 		}
 		data.mDebugTriangleProperties.clear();
 	}
 
-	void RSRenderPass::HandleProperties(ShaderPropertySlot& slot, Ref<Shader> shader)
+	void RSRenderPass::HandleProperties(ShaderPropertySlot& slot, AssetWrapper<Shader>* shader)
 	{
 		if (!shader)
 		{
-			RZ_CORE_WARN("RSRenderPass(Render) -> Shader for material is null id was {0}", shader->mId);
+			RZ_CORE_WARN("RSRenderPass(Render) -> Shader for material is null id was {0}", shader->asset.mId);
 			return;
 		}
 
@@ -115,7 +117,7 @@ namespace Razor
 			{
 				if (Property<float>* FloatProperty = dynamic_cast<Property<float>*>(Prop.get()))
 				{
-					shader->SetFloat(FloatProperty->Name, FloatProperty->Value);
+					shader->asset.SetFloat(FloatProperty->Name, FloatProperty->Value);
 				}
 			}
 
@@ -123,7 +125,7 @@ namespace Razor
 			{
 				if (Property<Vector3>* Vec3Property = dynamic_cast<Property<Vector3>*>(Prop.get()))
 				{
-					shader->SetVec3(Vec3Property->Name, Vec3Property->Value);
+					shader->asset.SetVec3(Vec3Property->Name, Vec3Property->Value);
 				}
 			}
 
@@ -131,7 +133,7 @@ namespace Razor
 			{
 				if (Property<Matrix4>* Mat4Property = dynamic_cast<Property<Matrix4>*>(Prop.get()))
 				{
-					shader->SetMat4Float(Mat4Property->Name, Mat4Property->Value);
+					shader->asset.SetMat4Float(Mat4Property->Name, Mat4Property->Value);
 				}
 			}
 
@@ -139,7 +141,7 @@ namespace Razor
 			{
 				if (Property<bool>* BoolProperty = dynamic_cast<Property<bool>*>(Prop.get()))
 				{
-					shader->SetBool(BoolProperty->Name, BoolProperty->Value);
+					shader->asset.SetBool(BoolProperty->Name, BoolProperty->Value);
 				}
 			}
 
@@ -147,7 +149,7 @@ namespace Razor
 			{
 				if (Property<int>* IntProperty = dynamic_cast<Property<int>*>(Prop.get()))
 				{
-					shader->SetInt(IntProperty->Name, IntProperty->Value);
+					shader->asset.SetInt(IntProperty->Name, IntProperty->Value);
 				}
 			}
 		}

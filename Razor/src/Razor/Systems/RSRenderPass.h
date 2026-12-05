@@ -3,8 +3,11 @@
 #include "../Coordinator.h"
 #include "../Renderer/IRenderer.h"
 #include "../Renderer/Shaders/Shader.h"
+#include "../Assets/AssetWrapper.h"
 namespace Razor
 {
+	
+
 	class RSRenderPass : public RenderSystem
 	{
 		
@@ -18,7 +21,7 @@ namespace Razor
 			}
 			void Render(RenderPipelineData& data) override;
 	private:
-		void HandleProperties(ShaderPropertySlot& slot, Ref<Shader> shader);
+		void HandleProperties(ShaderPropertySlot& slot, AssetWrapper<Shader>* shader);
 
 		protected:
 			std::shared_ptr<IRenderer> Renderer;
