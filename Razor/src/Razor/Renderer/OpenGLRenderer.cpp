@@ -135,8 +135,10 @@ namespace Razor
 
     void OpenGLRenderer::UseShader(uint32_t ShaderProgramId)
     {
+        //TODO: RZ-115 - Add throttling to this log as it will print every time we attempt to use it
         if (!glIsProgram(ShaderProgramId)) {
             RZ_CORE_ERROR("Passed id: {0} is not a shader program", ShaderProgramId);
+            return;
         }
 
         glUseProgram(ShaderProgramId);
@@ -166,23 +168,6 @@ namespace Razor
     void OpenGLRenderer::EnableStencilWriting(bool bEnable)
     {
         bEnable ? glStencilMask(0xFF) : glStencilMask(0x00);
-    }
-
-    CameraInfo OpenGLRenderer::GetCameraInfo()
-    {
-        // Swap these out for actual grabbed values from potentially window class
-        const int SCREEN_WIDTH = 800;
-        const int SCREEN_HEIGHT = 600;
-
-        CameraInfo Info;
-        Matrix4 View = Matrix4(1.0f);
-        Matrix4 Projection = Matrix4(1.0f);
-        Projection = Matrix4::Perspective(RazorMaths::Radians(45.0f), (float)SCREEN_WIDTH / (float)SCREEN_HEIGHT, 0.1f, 100.0f);
-        View = Matrix4::LookAt(RendererCamera.CameraPos, RendererCamera.CameraPos + RendererCamera.CameraFront, RendererCamera.CameraUp);
-        Info.CameraView = View;
-        Info.CameraProjection = Projection;
-        Info.CameraPosition = RendererCamera.CameraPos;
-        return Info;
     }
 
     void OpenGLRenderer::DrawMesh(RendererInfo Info)
@@ -384,9 +369,6 @@ namespace Razor
 
     void OpenGLRenderer::RenderText(Text& text, Font& font)
     {
-        // activate corresponding render state	
-        UseShader(text.mShader.ID);
-        text.mShader.SetVec3("textColor", Vector3 {text.mColor.X, text.mColor.Y, text.mColor.Z});
         glActiveTexture(GL_TEXTURE0);
         glBindVertexArray(text.mVao);
         glEnable(GL_BLEND);
@@ -505,5 +487,40 @@ namespace Razor
         threadStream << std::this_thread::get_id();
         RZ_CORE_INFO("[{0}] Context: {1:p} | Thread: {2}", location, fmt::ptr(context), threadStream.str());
         return true;
+    }
+
+    unsigned int OpenGLRenderer::GetUniformLocation(uint32_t programId, std::string name)
+    {
+        return glGetUniformLocation(programId, name.c_str());
+    }
+
+    void OpenGLRenderer::SetInt(uint32_t programId, std::string name, int value)
+    {
+        unsigned int loc = GetUniformLocation(programId, name);
+        glUniform1i(loc, value);
+    }
+
+    void OpenGLRenderer::SetMat4Float(uint32_t programId, std::string name, Matrix4 value)
+    {
+        unsigned int loc = GetUniformLocation(programId, name);
+        glUniformMatrix4fv(loc, 1, false, value.GetValuePtr());
+    }
+
+    void OpenGLRenderer::SetVec3(uint32_t programId, std::string name, Vector3 value)
+    {
+        unsigned int loc = GetUniformLocation(programId, name);
+        glUniform3f(loc, value.X, value.Y, value.Z);
+    }
+
+    void OpenGLRenderer::SetFloat(uint32_t programId, std::string name, float value)
+    {
+        unsigned int loc = GetUniformLocation(programId, name);
+        glUniform1f(loc, value);
+    }
+
+    void OpenGLRenderer::SetBool(uint32_t programId, std::string name, bool value)
+    {
+        unsigned int loc = GetUniformLocation(programId, name);
+        glUniform1i(loc, value);
     }
 }

@@ -93,7 +93,16 @@ add_custom_command(TARGET @ProjectName POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_directory
         "${DEPS_DIR}"
         "$<TARGET_FILE_DIR:@ProjectName>/SDK"
-    COMMENT "Copying Razor SDK to @ProjectName output directory"
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+        "${CMAKE_CURRENT_SOURCE_DIR}/assets"
+        "$<TARGET_FILE_DIR:@ProjectName>/assets"
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+        "${CMAKE_CURRENT_SOURCE_DIR}/scripts"
+        "$<TARGET_FILE_DIR:@ProjectName>/scripts"
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        "${CMAKE_CURRENT_SOURCE_DIR}/@ProjectName.proj"
+        "$<TARGET_FILE_DIR:@ProjectName>/@ProjectName.proj"
+    COMMENT "Copying required files/folders to @ProjectName output directory"
 )
 
 set_target_properties(@ProjectName PROPERTIES

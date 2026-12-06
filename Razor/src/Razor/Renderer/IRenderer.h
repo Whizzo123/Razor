@@ -109,7 +109,6 @@ namespace Razor
 		virtual void ClearBuffer() = 0;
 		virtual void BindFrameBuffer(uint32_t = 0) = 0;
 		virtual Ref<Framebuffer> CreateFrameBuffer(uint32_t Width, uint32_t Height) = 0;
-		virtual CameraInfo GetCameraInfo() = 0;
 		/**
 		* Function to read pixels from a frame buffer out to a float ptr
 		* 
@@ -276,8 +275,18 @@ namespace Razor
 		virtual void SetTextureParameterInt(ETextureType TextureType, ETextureOption TextureOption, ETextureValue TextureValue) = 0;
 
 		virtual bool LogContext(const std::string& location) = 0;
-		//TODO remove this
-		Camera RendererCamera;
+
+		virtual unsigned int GetUniformLocation(uint32_t programId, std::string name) = 0;
+
+		virtual void SetInt(uint32_t programId, std::string name, int value) = 0;
+
+		virtual void SetMat4Float(uint32_t programId, std::string name, Matrix4 value) = 0;
+
+		virtual void SetVec3(uint32_t programId, std::string name, Vector3 value) = 0;
+
+		virtual void SetFloat(uint32_t programId, std::string name, float value) = 0;
+
+		virtual void SetBool(uint32_t programId, std::string name, bool value) = 0;
 	};
 
 }

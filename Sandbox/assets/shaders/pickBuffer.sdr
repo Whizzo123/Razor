@@ -1,0 +1,2 @@
+Vertex: shaders/pickbuffer.vert
+Fragment: shaders/pickbuffer.frag

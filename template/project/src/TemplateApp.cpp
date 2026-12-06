@@ -38,7 +38,7 @@ void @ProjectName::Run()
 	_mGamePipelineConfig.push_back(Razor::RenderStageConfig{ Razor::RenderStage::RENDER_STAGE_CAMERA_PASS, std::vector<const char*> { typeid(Razor::RSCameraPass).name() } });
 	_mGamePipelineConfig.push_back(Razor::RenderStageConfig{ Razor::RenderStage::RENDER_STAGE_RENDER, std::vector<const char*> { typeid(Razor::RSRenderPass).name() } });
 
-	Razor::FilePath projPath("@FilePath");
+	Razor::FilePath projPath(Razor::FilePath::GetExeDirectory() + "/@ProjectName");
 	Engine.LoadProject(projPath);
 	Engine.RuntimeStart();
 	while (!Engine.ShouldEngineClose())

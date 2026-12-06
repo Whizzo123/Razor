@@ -1,0 +1,2 @@
+Vertex: shaders/vertex.vert
+Fragment: shaders/fragment.frag
