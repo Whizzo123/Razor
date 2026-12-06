@@ -40,6 +40,10 @@ namespace Razor
 		}
 
 		const std::string& ToString() const;
+		std::filesystem::path ToFsPath() const;
+
+		bool HasExtension(const std::string& ext) const;
+		FilePath ClearExtension() const;
 
 		std::string GetName() const;
 

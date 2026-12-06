@@ -75,4 +75,22 @@ namespace Razor
 #endif
 		return dir;
 	}
+
+	std::filesystem::path FilePath::ToFsPath() const {
+		return std::filesystem::path(_mPath);
+	}
+
+	bool FilePath::HasExtension(const std::string& ext) const {
+		return _mPath.find(ext) != std::string::npos;
+	}
+
+	FilePath FilePath::ClearExtension() const {
+		std::string newPath= _mPath;
+		size_t pos = newPath.find_last_of('.');
+		if (pos != std::string::npos) {
+			newPath.erase(pos, static_cast<std::string>(newPath).length() - pos + 1);
+		}
+		return FilePath(newPath);
+	}
+
 }
