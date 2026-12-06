@@ -1,5 +1,6 @@
 #include "AssetPickerPopupWindow.h"
 #include <filesystem>
+#include <sys/stat.h>
 #include "Razor.h"
 
 
@@ -58,7 +59,7 @@ namespace EdgeEditor
 	std::vector<Razor::FilePath> AssetPickerPopupWindow::GrabFiles(const std::string& Path)
 	{
 		std::vector<Razor::FilePath> fileNames;
-
+		// TODO don't believe this would work on windows?
 		struct stat sb;
 
 		for (const std::filesystem::directory_entry& DirectoryEntry : std::filesystem::directory_iterator(Path))
@@ -66,12 +67,7 @@ namespace EdgeEditor
 			std::filesystem::path filePath = DirectoryEntry.path();
 			std::string fileName = filePath.string();
 			Razor::FilePath path(fileName);
-			bool bIsDirectory = false;
-			if (stat(static_cast<std::string>(path).c_str(), &sb) == 0 && (sb.st_mode & S_IFDIR))
-			{
-				bIsDirectory = true;
-			}
-			fileNames.push_back({ path, bIsDirectory });
+			fileNames.push_back({ path });
 		}
 
 		return fileNames;

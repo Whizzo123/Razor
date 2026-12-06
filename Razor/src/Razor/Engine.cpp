@@ -1,10 +1,5 @@
 #include "Engine.h"
-#include "Component.h"
 #include "Renderer/OpenGLRenderer.h"
-#include "Renderer/Model.h"
-#include "Renderer/Shaders/DefaultMeshShader.h"
-#include "Renderer/Shaders/DebugLightShader.h"
-#include "Renderer/Shaders/DefaultTextShader.h"
 #include "Systems/RSMaterialPass.h"
 #include "Systems/RSTransformationsPass.h"
 #include "Systems/RSDirectionalLightingPass.h"
@@ -14,7 +9,6 @@
 #include "Systems/CollisionSystem.h"
 #include "Systems/CameraController.h"
 #include "Systems/RSPickBufferMaterialPass.h"
-#include "Renderer/Shaders/PickBufferShader.h"
 #include "Systems/RSPickBufferRenderPass.h"
 #include "Systems/RSPointLightingPass.h"
 #include "Systems/RSSpotLightingPass.h"
@@ -28,14 +22,11 @@
 #include "Renderer/IRenderer.h"
 #include "Renderer/Shaders/Shader.h"
 #include "Scene/Scene.h"
-#include "entt/entt.hpp"
 #include "../Platform/Generic/ITimeProvider.h"
 #include "Log.h"
 #include "Scripting/ScriptInterface.h"
 #include "Scene/Project.h"
 #include "IO/File/ProjectSerializer.h"
-#include "Core/Entity.h"
-#include <Coral/ManagedObject.hpp>
 #include "Assets/AssetDirectory.h"
 #include "Physics/JoltPhysics/JoltPhysicsEngine.h"
 #include "Physics/JoltPhysics/JoltDebugRenderer.h"
@@ -73,22 +64,6 @@ namespace Razor
 		_mDebugDrawBuffer = CreateRef<PhysicsDebugDrawBuffer>();
 		_mPhysicsDebugRenderer = CreateRef<JoltDebugRenderer>(_mDebugDrawBuffer);
 		_mPhysicsEngine = CreateScope<JoltPhysicsEngine>(std::dynamic_pointer_cast<JoltDebugRenderer>(_mPhysicsDebugRenderer));
-		
-		
-
-		//TODO don't like this being here
-		Ref<Shader> D_MeshShader = CreateRef<DefaultMeshShader>();
-		_mShaderIDMap[D_MeshShader->ID] = D_MeshShader;
-		_mShaderTypeMap[std::string(typeid(DefaultMeshShader).name())] = D_MeshShader;
-		Ref<Shader> D_DebugShader = CreateRef<DebugLightShader>();
-		_mShaderIDMap[D_DebugShader->ID] = D_DebugShader;
-		_mShaderTypeMap[std::string(typeid(DebugLightShader).name())] = D_DebugShader;
-		Ref<Shader> PickShader = CreateRef<PickBufferShader>();
-		_mShaderIDMap[PickShader->ID] = PickShader;
-		_mShaderTypeMap[std::string(typeid(PickBufferShader).name())] = PickShader;
-		Ref<Shader> TextShader = CreateRef<DefaultTextShader>();
-		_mShaderIDMap[TextShader->ID] = TextShader;
-		_mShaderTypeMap[std::string(typeid(DefaultTextShader).name())] = TextShader;
 
 		mCurrentScene = CreateRef<Scene>("Untitled.rzscn");
 
@@ -103,7 +78,7 @@ namespace Razor
 		_mCoordinator->RegisterSystem<RSTransformationsPass>(RSTransformationsPass(mCurrentScene));
 		_mCoordinator->RegisterSystem<RSDirectionalLightingPass>(RSDirectionalLightingPass(mCurrentScene));
 		_mCameraPass = _mCoordinator->RegisterSystem<RSCameraPass>(RSCameraPass(mCurrentScene, mRenderer));
-		_mCoordinator->RegisterSystem<RSRenderPass>(RSRenderPass(mCurrentScene, mRenderer, _mShaderIDMap, _mShaderTypeMap));
+		_mCoordinator->RegisterSystem<RSRenderPass>(RSRenderPass(mCurrentScene, mRenderer, _mShaderIDMap));
 		_mCoordinator->RegisterSystem<RSPickBufferMaterialPass>(RSPickBufferMaterialPass(mCurrentScene));
 		_mCoordinator->RegisterSystem<RSPickBufferRenderPass>(RSPickBufferRenderPass(mCurrentScene, mRenderer, _mShaderIDMap));
 		_mCoordinator->RegisterSystem<RSPointLightingPass>(RSPointLightingPass(mCurrentScene));
@@ -167,11 +142,15 @@ namespace Razor
 
 	void Engine::Render(int32_t targetId, const RenderPipelineConfig& config) 
 	{
-		mRenderer->BindFrameBuffer(targetId);
-		mRenderer->ClearBuffer();
-		_mCoordinator->RunRenderSystems(config); 
-		mRenderer->BindFrameBuffer();
-		mRenderer->ClearBuffer();
+		if (targetId == 0) {
+			mRenderer->ClearBuffer();
+			_mCoordinator->RunRenderSystems(config);
+		} else {
+			mRenderer->BindFrameBuffer(targetId);
+			mRenderer->ClearBuffer();
+			_mCoordinator->RunRenderSystems(config); 
+			mRenderer->BindFrameBuffer();
+		}
 	}
 
 	void Engine::RunSystems() 
@@ -247,8 +226,8 @@ namespace Razor
 			_mLoadedProject = nullptr;
 			return false;
 		}
-		_mBridgeAssembly = _mScriptInterface->LoadAssembly(projectFolder.value() + FilePath(_mLoadedProject->m_DllDirectory, true), "Razor-ScriptBridge.dll", true);
-		_mGameAssembly = _mScriptInterface->LoadAssembly(projectFolder.value() + FilePath(_mLoadedProject->m_DllDirectory, true), _mLoadedProject->m_ProjectName + ".dll", false);
+		_mBridgeAssembly = _mScriptInterface->LoadAssembly(projectFolder.value() + FilePath(_mLoadedProject->m_DllDirectory), "Razor-ScriptBridge.dll", true);
+		_mGameAssembly = _mScriptInterface->LoadAssembly(projectFolder.value() + FilePath(_mLoadedProject->m_DllDirectory), _mLoadedProject->m_ProjectName + ".dll", false);
 
 		if (!_mBridgeAssembly || !_mGameAssembly)
 		{
@@ -264,7 +243,8 @@ namespace Razor
 			ProjectSerializer::Serialize(projectFolder.value(), _mLoadedProject);
 		}
 		*mCurrentScene = std::move(*mainScene);
-		_mAssetDirectory = CreateRef<AssetDirectory>(projectFolder.value() + FilePath(_mLoadedProject->m_AssetDirectory, true), mRenderer);
+		_mAssetDirectory = CreateRef<AssetDirectory>(projectFolder.value() + FilePath(_mLoadedProject->m_AssetDirectory), mRenderer);
+
 		return true;
 	}
 

@@ -89,7 +89,7 @@ namespace EdgeEditor {
 
 				if (bIsDirectory)
 				{
-					fileNames.push_back({ Razor::FilePath(filePath.string()), bIsDirectory });
+					fileNames.push_back({ Razor::FilePath(filePath.string())});
 				}
 			}
 		}

@@ -79,6 +79,10 @@ namespace Razor
 			return;
 		}
 
+		if (!Data) {
+			RZ_CORE_ERROR("ProjectSerializer::Deserialize - Data node is null failed to load file");
+		}
+
 		if (!Razor::yaml_get_child(Data, "ProjectName"))
 		{
 			RZ_CORE_ERROR("Incomplete .proj file missing 'ProjectName' key");

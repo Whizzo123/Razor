@@ -150,11 +150,56 @@ add_custom_command(TARGET Razor POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_if_different
         "$<TARGET_FILE:Razor>"
         "${EDGE_OUTPUT_DIR}/$<TARGET_FILE_NAME:Razor>"
-    COMMAND ${CMAKE_COMMAND} -E copy_if_different
-        "${CORAL_BUILD_DIR}/Coral.Managed.dll"
-        "${EDGE_OUTPUT_DIR}/Coral.Managed.dll"
-    COMMAND ${CMAKE_COMMAND} -E copy_if_different
-        "${CORAL_BUILD_DIR}/Coral.Managed.runtimeconfig.json"
-        "${EDGE_OUTPUT_DIR}/Coral.Managed.runtimeconfig.json"
-    COMMENT "Copying Razor and Coral managed DLL to Edge output"
+    COMMENT "Copying Razor to Edge output"
+)
+
+install(TARGETS Razor
+    ARCHIVE
+        DESTINATION SDK/lib
+        COMPONENT SDK
+    LIBRARY
+        DESTINATION SDK/lib
+        COMPONENT SDK
+    RUNTIME DESTINATION SDK/bin
+        COMPONENT SDK
+)
+
+install(DIRECTORY src/
+    DESTINATION SDK/include/Razor
+    COMPONENT SDK
+    FILES_MATCHING
+    PATTERN "*.h"
+    PATTERN "*.hpp"
+)
+
+install(DIRECTORY vendor/entt/single_include/entt/
+    DESTINATION SDK/include/entt
+    COMPONENT SDK
+)
+
+install(FILES
+    "${CMAKE_SOURCE_DIR}/Razor-ScriptBridge/bin/$<CONFIG>/net9.0/Razor-ScriptBridge.dll"
+    DESTINATION SDK/lib
+    COMPONENT SDK
+)
+
+install(FILES
+    "${CORAL_BUILD_DIR}/Coral.Managed.dll"
+    DESTINATION SDK/lib
+    COMPONENT SDK
+)
+
+install(FILES
+    "${CORAL_BUILD_DIR}/Coral.Managed.runtimeconfig.json"
+    DESTINATION SDK/lib
+    COMPONENT SDK
+)
+
+add_custom_target(GameSDK ALL
+    COMMAND ${CMAKE_COMMAND}
+        --install ${CMAKE_BINARY_DIR}
+        --prefix ${EDGE_OUTPUT_DIR}
+        --component SDK
+    COMMENT "Building Game SDK..."
+    DEPENDS Razor
 )

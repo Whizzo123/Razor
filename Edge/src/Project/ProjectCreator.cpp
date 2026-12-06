@@ -3,12 +3,13 @@
 #include <iterator>
 #include <string>
 #include <fstream>
+#include "../Utils/IO/FileUtils.h"
 
 
 namespace EdgeEditor {
 
 bool ProjectCreator::Create(const Razor::FilePath& projectDir) {
-    static Razor::FilePath templateDir("template", true);
+    static Razor::FilePath templateDir("template");
     std::string projectName = projectDir.GetName();
 
     bool ret = true;
@@ -18,19 +19,30 @@ bool ProjectCreator::Create(const Razor::FilePath& projectDir) {
         return false;
     }
     // assets folder
-    if (!CreateDirectory(projectDir + Razor::FilePath("assets", true))) {
+    if (!CreateDirectory(projectDir + Razor::FilePath("assets"))) {
+        return false;
+    }
+    // scenes folder
+    if (!CreateDirectory(projectDir + Razor::FilePath("assets/scenes"))) {
         return false;
     }
     // scripts folder
-    if (!CreateDirectory(projectDir + Razor::FilePath("scripts", true))) {
+    if (!CreateDirectory(projectDir + Razor::FilePath("scripts"))) {
         return false;
     }
-
+    // src folder
+    if (!CreateDirectory(projectDir + Razor::FilePath("src"))) {
+        return false;
+    }
+    // TODO all paths should resolve to executable directory i.e all folders we access template, SDK, config should all live within the executable directory we can still have them in source just
+    // make it part of the build pipeline that they get copied into the bin/<type>/Edge folder future thing but soon future thing can just absolute path SDK for now
     Razor::FilePath projectFilePath = projectDir + Razor::FilePath(projectName + ".proj");
     Razor::FilePath cmakeListsFilePath = projectDir + Razor::FilePath("CMakeLists.txt");
     Razor::FilePath premakeFilePath = projectDir + Razor::FilePath("scripts/premake5.lua");
     Razor::FilePath generateBatFilePath = projectDir + Razor::FilePath("scripts/GenerateProjects.bat");
     Razor::FilePath generateShFilePath = projectDir + Razor::FilePath("scripts/GenerateProjects.sh");
+    Razor::FilePath srcFilePath = projectDir + Razor::FilePath("src/" + projectName + ".cpp");
+    Razor::FilePath sceneFilePath = projectDir + Razor::FilePath("assets/scenes/Main.rzscn");
 
     // .proj
     ret |= CopyFile(templateDir + Razor::FilePath("project/Template.proj"), projectFilePath);
@@ -41,35 +53,16 @@ bool ProjectCreator::Create(const Razor::FilePath& projectDir) {
     ret |= CopyFile(templateDir + Razor::FilePath("project/scripts/GenerateProjects.bat"), generateBatFilePath);
     ret |= CopyFile(templateDir + Razor::FilePath("project/scripts/GenerateProjects.sh"), generateShFilePath);
 
+    ret |= CopyFile(templateDir + Razor::FilePath("project/src/TemplateApp.cpp"), srcFilePath);
+    ret |= CopyFile(templateDir + Razor::FilePath("project/assets/scenes/Main.rzscn"), sceneFilePath);
+
     //Replacement part
     ret |= Replace(projectFilePath, "@ProjectName", projectName);
     ret |= Replace(cmakeListsFilePath, "@ProjectName", projectName);
     ret |= Replace(premakeFilePath, "@ProjectName", projectName);
+    ret |= Replace(srcFilePath, "@ProjectName", projectName);
+    ret |= Replace(srcFilePath, "@FilePath", projectDir + projectName);
 
-    return ret;
-}
-
-bool ProjectCreator::CopyFile(const Razor::FilePath& source, const Razor::FilePath& dest) {
-    bool ret = false;
-
-    try {
-        ret = std::filesystem::copy_file(source, dest);
-    } catch (std::filesystem::filesystem_error& e) {
-        RZ_ERROR("ProjectCreator::CopyFile -> Failed to copy file from: {0}, to: {1}, error: {2}", static_cast<std::string>(source), static_cast<std::string>(dest), e.what());
-        ret = false;
-    }
-    return ret;
-}
-
-bool ProjectCreator::CreateDirectory(const Razor::FilePath& dir) {
-    bool ret = false;
-
-    try {
-        ret = std::filesystem::create_directory(dir);
-    } catch (std::filesystem::filesystem_error& e) {
-        RZ_ERROR("ProjectCreator::CreateDirectory -> Failed to create directory: {0}, error: {1}", static_cast<std::string>(dir), e.what());
-        ret = false;
-    }
     return ret;
 }
 

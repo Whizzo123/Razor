@@ -103,7 +103,7 @@ namespace EdgeEditor
 
 				if (bIsDirectory || (filePath.extension() == ".proj"))
 				{
-					fileNames.push_back({ Razor::FilePath(filePath.string()), bIsDirectory });
+					fileNames.push_back({ Razor::FilePath(filePath.string())});
 				}
 			}
 		}
@@ -129,12 +129,12 @@ namespace EdgeEditor
 		{
 			if (!file.IsDir())
 			{
-				std::filesystem::path fsPath(static_cast<std::string>(file));
 				// strip ".proj" — ProjectSerializer::Deserialize appends it
-				if (fsPath.extension() == ".proj")
-					fsPath.replace_extension("");
-				Storage->SetProjectPath(fsPath.string());
-				return true;
+				if (file.HasExtension(".proj")) {
+					Razor::FilePath projPath = file.ClearExtension();
+					Storage->SetProjectPath(projPath.ToString());
+					return true;
+				}
 			}
 			else
 			{

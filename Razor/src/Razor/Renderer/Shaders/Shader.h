@@ -1,88 +1,39 @@
 #pragma once
 
-#include "../IRenderer.h"
+#include "../../Utils/Matrix4.h"
 
+#include <optional>
 #include <vector>
 #include <memory>
 #include <unordered_map>
 
 namespace Razor
 {
-
-	template<typename T>
-	struct ShaderParameter
-	{
-		ShaderParameter(std::string Name, T Value) : UniformName(Name), UniformValue(Value) {}
-		std::string UniformName;
-		T UniformValue;
-	};
-
-	class IShaderParameterArray
-	{
-
-	};
-
-	template<typename T>
-	class ShaderParameterArray : public IShaderParameterArray
-	{
-	public:
-
-		void AddParameter(ShaderParameter<T> Parameter)
-		{
-			ParameterArray.push_back(Parameter);
-		}
-
-		std::vector<ShaderParameter<T>> GetParameters()
-		{
-			return ParameterArray;
-		}
-	private:
-		std::vector<ShaderParameter<T>> ParameterArray;
-	};
+	class FilePath;
 
 	class Shader
 	{
 	public:
-		Shader(){};
+		Shader();
+		Shader(const std::string& vertexShader, const std::string& fragmentShader);
 		virtual ~Shader() {};
 
-		virtual void Setup(CameraInfo* CamInfo, glm::mat4 model, MaterialData Mat, std::shared_ptr<std::vector<Light*>> Light);
+		unsigned int mId;
 
-		unsigned int ID;
+		void SetInt(std::string name, int value);
+		void SetMat4Float(std::string name, Matrix4 value);
+		void SetVec3(std::string name, Vector3 value);
+		void SetFloat(std::string name, float value);
+		void SetBool(std::string name, bool value);
 
-		unsigned int GetUniformLocation(std::string Name);
-
-		void SetInt(std::string Name, int Value);
-		void SetMat4Float(std::string Name, glm::mat4 Value);
-
-		void SetVec3(std::string Name, glm::vec3 Value);
-
-		void SetFloat(std::string Name, float Value);
-
-		void SetBool(std::string Name, bool Value);
-
-	public:
-		/*template<typename T>
-		void AddParameter(ShaderParameter<T> Parameter)
-		{
-			const char* TypeName = typeid(T).name();
-			std::shared_ptr <ShaderParameter<T>> ParameterArray;
-			if (ShaderParameterTypes.find(TypeName) == ShaderParameterTypes.end())
-			{
-				ParameterArray = GetParameterArray<T>();
-			}
-			else
-			{
-				ParameterArray = CreateNewParameterArray<T>();
-			}
-			ParameterArray->AddParameter<T>(Parameter);
-		}*/
-		
-		uint8_t NextShaderParameterType = 0;
+		bool Serialize(const FilePath& path) const;
+		bool Deserialize(const FilePath& path, std::optional<std::string> assetRootPath = std::nullopt);
 
 	private:
-		std::unordered_map < const char*, std::shared_ptr<IShaderParameterArray>> ShaderParameterArrays{};
-		std::unordered_map<const char*, uint8_t> ShaderParameterTypes;
+
+		bool Compile(std::optional<std::string> rootPath = std::nullopt);
+		std::string _mVertexShaderFile;
+		std::string _mFragmentShaderFile;
 	};
 
 }
