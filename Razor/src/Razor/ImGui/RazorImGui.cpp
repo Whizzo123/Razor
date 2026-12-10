@@ -280,9 +280,9 @@ ImGuiViewport& RazorImGui::GetViewport(unsigned int ID)
 		return ImGui::TableNextColumn();
 	}
 
-	bool RazorImGui::ImageButton(void* TextureID, const Vector2& Size, const Vector2& UV0, const Vector2& UV1, int Framepadding, const Vector4& BgColor, const Vector4& TintColor)
+	bool RazorImGui::ImageButton(void* TextureID, const Vector2& Size, const Vector2& UV0, const Vector2& UV1, [[maybe_unused]] int Framepadding, const Vector4& BgColor, const Vector4& TintColor)
 	{
-		return ImGui::ImageButton(TextureID, ToImVec2(Size), ToImVec2(UV0), ToImVec2(UV1), Framepadding, ToImVec4(BgColor), ToImVec4(TintColor));
+		return ImGui::ImageButton("", TextureID, ToImVec2(Size), ToImVec2(UV0), ToImVec2(UV1), ToImVec4(BgColor), ToImVec4(TintColor));
 	}
 	Vector2 RazorImGui::GetViewportPos(unsigned int Id)
 	{

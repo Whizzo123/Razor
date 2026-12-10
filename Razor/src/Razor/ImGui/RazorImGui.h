@@ -127,7 +127,7 @@ namespace Razor
 		static bool BeginTable(const char* Name, int Columns, ImGuiTableFlags Flags = 0, const Vector2& OuterSize = Vector2(0, 0), int RowBgColor = -1);
 		static void EndTable();
 		static bool TableNextColumn();
-		static bool ImageButton(void* TextureID, const Vector2& Size = Vector2(0, 0), const Vector2& UV0 = Vector2(0, 0), const Vector2& UV1 = Vector2(1, 1), int Framepadding = -1, const Vector4& BgColor = Vector4(0, 0, 0, 0), const Vector4& TintColor = Vector4(1, 1, 1, 1));
+		static bool ImageButton(void* TextureID, const Vector2& Size = Vector2(0, 0), const Vector2& UV0 = Vector2(0, 0), const Vector2& UV1 = Vector2(1, 1), [[maybe_unused]]int Framepadding = -1, const Vector4& BgColor = Vector4(0, 0, 0, 0), const Vector4& TintColor = Vector4(1, 1, 1, 1));
 		static Vector2 GetViewportPos(unsigned int Id);
 		static Vector2 GetViewportSize(unsigned int Id);
 		static void SetWindowSize(const Vector2& Size);

@@ -28,3 +28,6 @@
 [submodule "Razor/vendor/freetype"]
 	path = Razor/vendor/freetype
 	url = git@github.com:Whizzo123/freetype.git
+[submodule "Razor/vendor/ImGuizmo"]
+	path = Razor/vendor/ImGuizmo
+	url = git@github.com:Whizzo123/ImGuizmo.git
