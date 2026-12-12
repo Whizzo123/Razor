@@ -42,9 +42,11 @@ if(UNIX AND NOT APPLE)
     if(RAZOR_GLFW_BACKEND STREQUAL "wayland")
         set(GLFW_BUILD_WAYLAND ON  CACHE BOOL "" FORCE)
         set(GLFW_BUILD_X11     OFF CACHE BOOL "" FORCE)
+        set(IMGUI_GLFW_NATIVE_DEFINE IMGUI_IMPL_GLFW_DISABLE_X11)
     else()
         set(GLFW_BUILD_X11     ON  CACHE BOOL "" FORCE)
         set(GLFW_BUILD_WAYLAND OFF CACHE BOOL "" FORCE)
+        set(IMGUI_GLFW_NATIVE_DEFINE IMGUI_IMPL_GLFW_DISABLE_WAYLAND)
     endif()
 endif()
 
@@ -95,6 +97,11 @@ endif()
 
 add_subdirectory(Razor/vendor/GLFW)
 add_subdirectory(Razor/vendor/ImGui)
+
+target_compile_definitions(ImGui PRIVATE
+    ${IMGUI_GLFW_NATIVE_DEFINE}
+)
+
 target_sources(ImGui PRIVATE
     "${CMAKE_CURRENT_SOURCE_DIR}/Razor/src/Platform/OpenGL/imgui_impl_glfw.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/Razor/src/Platform/OpenGL/imgui_impl_opengl3.cpp"
@@ -117,6 +124,7 @@ add_subdirectory(Razor/vendor/yaml-cpp)
 add_subdirectory(Razor/vendor/JoltPhysics/Build)
 add_subdirectory(Razor/vendor/assimp)
 add_subdirectory(Razor/vendor/Coral)
+add_subdirectory(Razor/vendor/ImGuizmo)
 
 # FreeType: use submodule if initialized, otherwise fall back to system package
 if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/Razor/vendor/freetype/CMakeLists.txt")

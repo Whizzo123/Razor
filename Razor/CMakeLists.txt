@@ -76,9 +76,9 @@ target_compile_definitions(Razor PRIVATE
 # GLFW backend define
 if(UNIX AND NOT APPLE)
     if(RAZOR_GLFW_BACKEND STREQUAL "wayland")
-        target_compile_definitions(Razor PRIVATE RZ_GLFW_WAYLAND)
+        target_compile_definitions(Razor PRIVATE RZ_GLFW_WAYLAND IMGUI_IMPL_GLFW_DISABLE_X11)
     else()
-        target_compile_definitions(Razor PRIVATE RZ_GLFW_X11)
+        target_compile_definitions(Razor PRIVATE RZ_GLFW_X11 IMGUI_IMPL_GLFW_DISABLE_WAYLAND)
     endif()
 endif()
 
@@ -107,6 +107,7 @@ target_link_libraries(ImGui PRIVATE
 target_link_libraries(Razor PUBLIC
     glfw
     ImGui
+    imguizmo
     Glad
     yaml-cpp
     Coral.Native
