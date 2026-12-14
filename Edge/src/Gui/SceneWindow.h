@@ -38,5 +38,6 @@ namespace EdgeEditor
         EdgeEditor::EditorCamera _mEditorCamera; /** Object to house and control the camera we will use for rendering the scene to the viewport */
         bool bSceneViewHovered = false; /** True when cursor hovers the Scene viewport panel */
         Razor::Ref<EditorStorage> _mStorage;
+        Razor::GuizmoContext _mGuizmoContext;
    };
 }

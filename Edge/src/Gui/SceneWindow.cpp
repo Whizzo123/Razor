@@ -35,8 +35,22 @@ namespace EdgeEditor
 
     void SceneWindow::Render()
     {
+		_mGuizmoContext.BeginFrame(_mViewportPos, _mViewportSize);
+		Razor::Camera& cam = _mEditorCamera.GetCamera();
+		
         const uint32_t SizeX     = static_cast<uint32_t>(std::max(0.0f, _mViewportSize.X));
 		const uint32_t SizeY     = static_cast<uint32_t>(std::max(0.0f, _mViewportSize.Y));
+
+		const float aspectRatio = SizeY > 0 ? (float)SizeX / (float)SizeY : 1.0f;
+		Razor::Matrix4 projection = Razor::Matrix4::Perspective(Razor::RazorMaths::Radians(45.0f), aspectRatio, 0.1f, 100.0f);
+		Razor::Matrix4 view = Razor::Matrix4::LookAt(cam.CameraPos, cam.CameraPos + cam.CameraFront, cam.CameraUp);
+		Razor::TransformGuizmo transformGuizmo(view, projection, Razor::OPERATION::TRANSLATE, Razor::MODE::LOCAL);
+
+		Razor::Ref<Razor::Entity> selected = _mStorage->SelectedEntity;
+		if (selected) {
+			Razor::Matrix4 transform = selected->GetComponent<Razor::Transform>().Get();
+			transformGuizmo.Draw(transform);
+		}
 
         _mSceneBuffer->Refresh(SizeX, SizeY);
 		_mPickBuffer->Refresh(SizeX, SizeY);
