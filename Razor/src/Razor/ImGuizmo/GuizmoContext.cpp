@@ -5,7 +5,7 @@
 namespace Razor {
     void GuizmoContext::BeginFrame(const Vector2& viewportPosition, const Vector2& viewportSize) {
         ImGuizmo::BeginFrame();
-        ImGuizmo::SetDrawlist();
+        ImGuizmo::SetDrawlist(ImGui::GetForegroundDrawList());
 
         ImGuizmo::SetRect(
             viewportPosition.X,

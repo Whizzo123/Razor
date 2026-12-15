@@ -41,17 +41,6 @@ namespace EdgeEditor
         const uint32_t SizeX     = static_cast<uint32_t>(std::max(0.0f, _mViewportSize.X));
 		const uint32_t SizeY     = static_cast<uint32_t>(std::max(0.0f, _mViewportSize.Y));
 
-		const float aspectRatio = SizeY > 0 ? (float)SizeX / (float)SizeY : 1.0f;
-		Razor::Matrix4 projection = Razor::Matrix4::Perspective(Razor::RazorMaths::Radians(45.0f), aspectRatio, 0.1f, 100.0f);
-		Razor::Matrix4 view = Razor::Matrix4::LookAt(cam.CameraPos, cam.CameraPos + cam.CameraFront, cam.CameraUp);
-		Razor::TransformGuizmo transformGuizmo(view, projection, Razor::OPERATION::TRANSLATE, Razor::MODE::LOCAL);
-
-		Razor::Ref<Razor::Entity> selected = _mStorage->SelectedEntity;
-		if (selected) {
-			Razor::Matrix4 transform = selected->GetComponent<Razor::Transform>().Get();
-			transformGuizmo.Draw(transform);
-		}
-
         _mSceneBuffer->Refresh(SizeX, SizeY);
 		_mPickBuffer->Refresh(SizeX, SizeY);
         Razor::Engine::Get().GetRenderer()->SetViewport(0, 0, SizeX, SizeY);
@@ -70,6 +59,17 @@ namespace EdgeEditor
 	    Razor::RazorImGui::Image(reinterpret_cast<void*>(_mSceneBuffer->GetTexture()), Razor::Vector2(_mViewportSize.X, _mViewportSize.Y), Razor::Vector2(0, 1), Razor::Vector2(1, 0));
 	    _mViewportPos = Razor::RazorImGui::GetItemRectMin();
 	    Razor::RazorImGui::End();
+
+		const float aspectRatio = SizeY > 0 ? (float)SizeX / (float)SizeY : 1.0f;
+		Razor::Matrix4 projection = Razor::Matrix4::Perspective(Razor::RazorMaths::Radians(45.0f), aspectRatio, 0.1f, 100.0f);
+		Razor::Matrix4 view = Razor::Matrix4::LookAt(cam.CameraPos, cam.CameraPos + cam.CameraFront, cam.CameraUp);
+		Razor::TransformGuizmo transformGuizmo(view, projection, Razor::OPERATION::TRANSLATE, Razor::MODE::LOCAL);
+
+		Razor::Ref<Razor::Entity> selected = _mStorage->SelectedEntity;
+		if (selected) {
+			Razor::Matrix4 transform = selected->GetComponent<Razor::Transform>().Get();
+			transformGuizmo.Draw(transform);
+		}
     }
 
 	void SceneWindow::ProcessInput()
