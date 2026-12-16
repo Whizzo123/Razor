@@ -39,5 +39,6 @@ namespace EdgeEditor
         bool bSceneViewHovered = false; /** True when cursor hovers the Scene viewport panel */
         Razor::Ref<EditorStorage> _mStorage;
         Razor::GuizmoContext _mGuizmoContext;
+        Razor::TransformGuizmo transformGuizmo;
    };
 }

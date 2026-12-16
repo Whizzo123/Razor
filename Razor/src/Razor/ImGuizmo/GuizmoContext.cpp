@@ -2,10 +2,15 @@
 #include "imgui.h"
 #include "ImGuizmo.h"
 
+
 namespace Razor {
-    void GuizmoContext::BeginFrame(const Vector2& viewportPosition, const Vector2& viewportSize) {
+    void GuizmoContext::BeginFrame() {
         ImGuizmo::BeginFrame();
-        ImGuizmo::SetDrawlist(ImGui::GetForegroundDrawList());
+    }
+
+    void GuizmoContext::SetDrawContext(const Vector2& viewportPosition, const Vector2& viewportSize) {
+        ImGuizmo::SetDrawlist();
+
 
         ImGuizmo::SetRect(
             viewportPosition.X,

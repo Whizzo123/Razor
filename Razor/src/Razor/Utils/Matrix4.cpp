@@ -119,4 +119,8 @@ namespace Razor {
                   out._mElements);
         return out;
     }
+
+    float Matrix4::operator[](int idx) {
+        return _mElements[idx];
+    }
 }

@@ -41,17 +41,14 @@ namespace Razor {
 
     class TransformGuizmo {
     public:
-        TransformGuizmo(Matrix4 view, Matrix4 projection, OPERATION operation, MODE mode);
+        TransformGuizmo();
         ~TransformGuizmo() = default;
-        void Draw(Matrix4& transform);
+        void Draw(Matrix4 view, Matrix4 projection, OPERATION operation, MODE mode, Matrix4& transform);
         /*
         * @brief Get whether the guizmo was used
         */
         bool IsUsed();
-    private:
-        Matrix4 _mView;
-        Matrix4 _mProjection;
-        OPERATION _mCurrentOperation;
-        MODE _mCurrentMode;
+        bool IsHovered();
+
     };
 }
