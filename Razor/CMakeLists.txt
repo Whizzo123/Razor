@@ -92,6 +92,7 @@ target_include_directories(Razor SYSTEM PRIVATE
     "${CMAKE_CURRENT_SOURCE_DIR}/vendor/glm"
     "${CMAKE_CURRENT_SOURCE_DIR}/vendor/entt/src"
     "${CMAKE_CURRENT_SOURCE_DIR}/vendor/JoltPhysics"
+    "${CMAKE_CURRENT_SOURCE_DIR}/vendor/ImGuizmo/src"
 )
 
 target_link_libraries(Razor PRIVATE
@@ -145,6 +146,7 @@ endif()
 # Post-build: copy Razor .so + Coral.Managed DLL to Edge output dir
 set(EDGE_OUTPUT_DIR "${CMAKE_SOURCE_DIR}/bin/${OUTPUT_SUFFIX}/Edge")
 set(CORAL_BUILD_DIR "${CMAKE_BINARY_DIR}/Razor/vendor/Coral/cmake")
+set(IMGUIZMO_BUILD_EXAMPLE OFF CACHE BOOL "" FORCE)
 
 add_custom_command(TARGET Razor POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E make_directory "${EDGE_OUTPUT_DIR}"

@@ -19,6 +19,7 @@ namespace Razor {
         static Matrix4 Inverse(Matrix4 mat);
         Matrix4 operator*(const Matrix4& rhs);
         Vector4 operator*(const Vector4& rhs);
+        float operator[](int idx);
     private:
         float _mElements[16];
     };

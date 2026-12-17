@@ -28,3 +28,5 @@
 #include "Razor/Physics/Components/BoxBody.h"
 #include "Razor/Renderer/Font/Text.h"
 #include "Razor/Utils/RazorMaths.h"
+#include "Razor/ImGuizmo/TransformGuizmo.h"
+#include "Razor/ImGuizmo/GuizmoContext.h"
