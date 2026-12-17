@@ -60,8 +60,8 @@ namespace EdgeEditor
 		_mViewportPos = Razor::RazorImGui::GetItemRectMin();
 
 		const float aspectRatio = SizeY > 0 ? (float)SizeX / (float)SizeY : 1.0f;
-		Razor::Matrix4 projection = Razor::Matrix4::Perspective(Razor::RazorMaths::Radians(45.0f), aspectRatio, 0.1f, 100.0f);
-		Razor::Matrix4 view = Razor::Matrix4::LookAt(cam.CameraPos, cam.CameraPos + cam.CameraFront, cam.CameraUp);
+		const Razor::Matrix4 projection = Razor::Matrix4::Perspective(Razor::RazorMaths::Radians(45.0f), aspectRatio, 0.1f, 100.0f);
+		const Razor::Matrix4 view = Razor::Matrix4::LookAt(cam.CameraPos, cam.CameraPos + cam.CameraFront, cam.CameraUp);
 
 		Razor::Ref<Razor::Entity> selected = _mStorage->SelectedEntity;
 		if (selected) {
@@ -86,7 +86,7 @@ namespace EdgeEditor
 			_mEditorCamera.ProcessInput(0.01f);
 		}
 
-		bool bUsingGuizmo = transformGuizmo.IsUsed() || transformGuizmo.IsHovered();
+		const bool bUsingGuizmo = transformGuizmo.IsUsed() || transformGuizmo.IsHovered();
 
 
 		// Object picking only fires from within the Scene panel
