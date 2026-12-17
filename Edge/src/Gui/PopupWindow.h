@@ -13,8 +13,6 @@ namespace EdgeEditor
 		* Function to draw popup window function to be called when wishing to draw popup
 		*/
 		virtual bool Draw() = 0;
-
-	private:
 		/**
 		* Function to handle opening logic for popup such as ImGui calls
 		*/

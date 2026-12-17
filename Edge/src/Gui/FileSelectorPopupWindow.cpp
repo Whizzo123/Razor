@@ -4,14 +4,28 @@
 namespace EdgeEditor {
     static constexpr const char* POPUP_NAME = "File Selector";
 
-    FileSelectorPopupWindow::FileSelectorPopupWindow(CallbackFunc callback) {
-        _mSearchStack.push(Razor::FilePath(std::filesystem::current_path()));
-		_mCallback = callback;
+    FileSelectorPopupWindow::FileSelectorPopupWindow(CallbackFunc callback, EFILESELECTORMODE mode, const Razor::FilePath& startDirectory, bool bIsLockedToStartDirectory, const std::vector<std::string>& extensions)
+		: _mCallback(callback), _mMode(mode), _mExtensions(extensions) {
+
+		if (bIsLockedToStartDirectory) {
+        	_mSearchStack.push(Razor::FilePath(std::filesystem::current_path()));
+		} else {
+			std::stack<Razor::FilePath>  parentFolders;
+			parentFolders.push(startDirectory);
+			std::optional<Razor::FilePath> parent = startDirectory.GetParent();
+			while(parent) {
+				parentFolders.push(*parent);
+				parent = parent->GetParent();
+			}
+			while(!parentFolders.empty()) {
+				_mSearchStack.push(parentFolders.top());
+				parentFolders.pop();
+			}
+		}
+		
     }
     // TODO:
     /*
-    * We need an outside bool to represent when this should close
-    * We need a way of getting the chosen folder/file back out to our caller
     * We need a way to differentiate between whether we want a folder or a file
     * and if a file what extensions do we allow and possibly hide all other files
     * and in the case of folder only hide all files
@@ -19,7 +33,7 @@ namespace EdgeEditor {
     bool FileSelectorPopupWindow::Draw() {
         if (!_mbIsOpen)
 		{
-			Open();
+			return _mbIsOpen;
 		}
 		if (Razor::RazorImGui::BeginPopupModal(POPUP_NAME, nullptr))
 		{
@@ -50,6 +64,8 @@ namespace EdgeEditor {
 				{
 					_mSearchStack.pop();
 				}
+				_mSelectedButtonLabel = "";
+				_mSelectedFilePath = _mSearchStack.top();
 			}
 			Razor::RazorImGui::SameLine();
 			if (Razor::RazorImGui::Button("Cancel"))
@@ -65,6 +81,9 @@ namespace EdgeEditor {
 
     void FileSelectorPopupWindow::Open()
 	{
+		if (_mbIsOpen) {
+			return;
+		}
 		_mbIsOpen = true;
 		_mSelectedFilePath = _mSearchStack.top();
 		Razor::RazorImGui::OpenPopup(POPUP_NAME);
@@ -72,7 +91,11 @@ namespace EdgeEditor {
 
 	void FileSelectorPopupWindow::Close()
 	{
+		if (!_mbIsOpen) {
+			return;
+		}
 		_mbIsOpen = false;
+		_mSelectedButtonLabel = "";
 		Razor::RazorImGui::CloseCurrentPopup();
 	}
 
@@ -114,6 +137,7 @@ namespace EdgeEditor {
 			if (_mSelectedButtonLabel == label) {
 				if (file.IsDir()) {
 					_mSearchStack.push(file);
+					_mSelectedFilePath = file;
 				} else {
 					CallbackAndClose();
 				}

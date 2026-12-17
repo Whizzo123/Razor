@@ -33,7 +33,7 @@ namespace EdgeEditor
 		bool bIsOpen = false;
 		char name[512]; /** New Project to potentially be created */
 		Razor::FilePath location;
-		FileSelectorPopupWindow _mFileSelector;
+		Razor::Scope<FileSelectorPopupWindow> _mFileSelector;
 		bool _mbIsFileSelectorOpen = false;
 		Razor::Ref<EditorStorage> _mStorage;
 	};
