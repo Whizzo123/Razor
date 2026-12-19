@@ -35,7 +35,8 @@ namespace Razor
 
 	std::optional<FilePath> FilePath::GetParent() const {
 		size_t pos = _mPath.find_last_of('/');
-		if (pos != std::string::npos) {
+		/* TODO: The != 0 check will not work on windows with the drive prefix might need to do a count of characters instead will work for linux at the moment */
+		if (pos != std::string::npos && pos != 0) {
 			return FilePath(_mPath.substr(0, pos));
 		}
 		return std::nullopt;

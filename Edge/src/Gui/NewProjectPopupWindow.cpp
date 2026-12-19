@@ -1,13 +1,18 @@
 #include "NewProjectPopupWindow.h"
 #include "../Project/ProjectCreator.h"
 #include "../EditorStorage.h"
+#include "FileSelectorPopupWindow.h"
+#include <filesystem>
 
 namespace EdgeEditor
 {
 	static constexpr const char* POPUP_NAME = "New Project Window";
 
-	NewProjectPopupWindow::NewProjectPopupWindow(Razor::Ref<EditorStorage> storage) : _mFileSelector([this](Razor::FilePath path) { location = path; }), _mStorage(storage) {
-
+	NewProjectPopupWindow::NewProjectPopupWindow(Razor::Ref<EditorStorage> storage)
+		: _mStorage(storage) {
+		Razor::FilePath startPath = Razor::FilePath(std::filesystem::current_path());
+		std::vector<std::string> ext;
+		_mFileSelector = Razor::CreateScope<FileSelectorPopupWindow>([this](Razor::FilePath path) { location = path; }, EFILESELECTORMODE::FOLDER, startPath, false, ext);
 	}
 
 	bool NewProjectPopupWindow::Draw()
@@ -23,12 +28,10 @@ namespace EdgeEditor
 			Razor::RazorImGui::Text(static_cast<std::string>(location).c_str());
 			Razor::RazorImGui::SameLine();
 			if (Razor::RazorImGui::Button("Select folder")) {
-				_mbIsFileSelectorOpen = true;
+				_mFileSelector->Open();
 			}
 
-			if (_mbIsFileSelectorOpen) {
-				_mbIsFileSelectorOpen = _mFileSelector.Draw();
-			}
+			_mFileSelector->Draw();
 
 			Razor::RazorImGui::InputText("Project Name", name, sizeof(name));
 			if (Razor::RazorImGui::Button("Create"))
@@ -37,13 +40,12 @@ namespace EdgeEditor
 				if(ProjectCreator::Create(projectPath)) {
 					_mStorage->SetProjectPath(projectPath + Razor::FilePath(name));
 				}
-				Razor::RazorImGui::CloseCurrentPopup();
+				Close();
 			}
 			Razor::RazorImGui::SameLine();
 			if (Razor::RazorImGui::Button("Cancel"))
 			{ 
 				Close();
-				bIsOpen = false;
 			}
 			Razor::RazorImGui::EndPopup();
 		}
@@ -56,6 +58,7 @@ namespace EdgeEditor
 	}
 	void NewProjectPopupWindow::Close()
 	{
+		bIsOpen = false;
 		Razor::RazorImGui::CloseCurrentPopup();
 	}
 }
