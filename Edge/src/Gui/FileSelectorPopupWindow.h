@@ -23,7 +23,10 @@ namespace EdgeEditor {
         void CallbackAndClose();
 
         std::vector<Razor::FilePath> GrabFiles(const Razor::FilePath& path);
-        bool DrawFileGui(const Razor::FilePath& file);
+        void DrawFileGui(const Razor::FilePath& file);
+        void SetSelection(const std::string& selectedElementName, const Razor::FilePath& selectedPath);
+        void OnFileClick(const std::string& elementName, const Razor::FilePath& path);
+        bool MatchesExtension(const std::string& extension);
 
         bool _mbIsOpen;
         std::stack<Razor::FilePath> _mSearchStack;
@@ -32,5 +35,7 @@ namespace EdgeEditor {
         CallbackFunc _mCallback;
         EFILESELECTORMODE _mMode;
         std::vector<std::string> _mExtensions;
+
+        const std::string _mEmptyString = "";
     };
 }

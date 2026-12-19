@@ -40,9 +40,7 @@ namespace EdgeEditor {
 			if (Razor::RazorImGui::BeginTable("FileTable", 4))
 			{
 				if (Razor::RazorImGui::IsWindowHovered() && Razor::RazorImGui::IsMouseClicked(Razor::MouseButton_Left) && !Razor::RazorImGui::IsAnyItemHovered()) {
-					_mSelectedButtonLabel = "";
-					// TODO: This will prove a bit difficult for files as this only works with the folders
-					_mSelectedFilePath = _mSearchStack.top();
+					SetSelection(_mEmptyString, _mSearchStack.top());
 				}
 				std::vector<Razor::FilePath> files = GrabFiles(_mSearchStack.top());
 				for (const Razor::FilePath& file : files)
@@ -64,17 +62,15 @@ namespace EdgeEditor {
 				{
 					_mSearchStack.pop();
 				}
-				_mSelectedButtonLabel = "";
-				_mSelectedFilePath = _mSearchStack.top();
+				SetSelection(_mEmptyString, _mSearchStack.top());
 			}
 			Razor::RazorImGui::SameLine();
 			if (Razor::RazorImGui::Button("Cancel"))
 			{
 				Close();
 			}
+			Razor::RazorImGui::EndPopup();
 		}
-
-		Razor::RazorImGui::EndPopup();
 		
 		return _mbIsOpen;
     }
@@ -85,7 +81,7 @@ namespace EdgeEditor {
 			return;
 		}
 		_mbIsOpen = true;
-		_mSelectedFilePath = _mSearchStack.top();
+		SetSelection(_mEmptyString, _mSearchStack.top());
 		Razor::RazorImGui::OpenPopup(POPUP_NAME);
 	}
 
@@ -95,7 +91,7 @@ namespace EdgeEditor {
 			return;
 		}
 		_mbIsOpen = false;
-		_mSelectedButtonLabel = "";
+		SetSelection(_mEmptyString, _mSearchStack.top());
 		Razor::RazorImGui::CloseCurrentPopup();
 	}
 
@@ -109,10 +105,15 @@ namespace EdgeEditor {
 			{
 				const std::filesystem::path& filePath = DirectoryEntry.path();
 				bool bIsDirectory = DirectoryEntry.is_directory();
+				Razor::FilePath pathToAdd =  Razor::FilePath(filePath.string());
 
 				if (bIsDirectory)
 				{
-					fileNames.push_back({ Razor::FilePath(filePath.string())});
+					fileNames.push_back(pathToAdd);
+				}
+
+				if (_mMode == EFILESELECTORMODE::FILE && MatchesExtension(filePath.extension())) {
+					fileNames.push_back(pathToAdd);
 				}
 			}
 		}
@@ -124,34 +125,56 @@ namespace EdgeEditor {
 		return fileNames;
 	}
 
-	bool FileSelectorPopupWindow::DrawFileGui(const Razor::FilePath& file)
+	void FileSelectorPopupWindow::DrawFileGui(const Razor::FilePath& file)
 	{
 		Razor::FilePath labelPath = file.RemoveFromPath(Razor::FilePath(_mSearchStack.top()));
 		std::string label = static_cast<std::string>(labelPath);
 
 		if (label.empty())
-			return false;
+			return;
 
 		if (Razor::RazorImGui::Button(label.c_str()))
 		{
-			if (_mSelectedButtonLabel == label) {
-				if (file.IsDir()) {
-					_mSearchStack.push(file);
-					_mSelectedFilePath = file;
-				} else {
-					CallbackAndClose();
-				}
-				return false;
-			}
-
-			_mSelectedButtonLabel = label;
-			_mSelectedFilePath = file;
+			OnFileClick(label, file);
 		}
-		return false;
 	}
 
 	void FileSelectorPopupWindow::CallbackAndClose() {
 		_mCallback(_mSelectedFilePath);
 		Close();
+	}
+
+	void FileSelectorPopupWindow::SetSelection(const std::string& selectedElementName, const Razor::FilePath& selectedPath) {
+		_mSelectedButtonLabel = selectedElementName;
+		_mSelectedFilePath = selectedPath;
+	}
+
+	void FileSelectorPopupWindow::OnFileClick(const std::string& elementName, const Razor::FilePath& path) {
+		if (_mSelectedButtonLabel != elementName) {
+			SetSelection(elementName, path);
+			return;
+		}
+
+		if (path.IsDir()) {
+			_mSearchStack.push(path);
+			SetSelection(_mEmptyString, _mSearchStack.top());
+		} else if (_mMode == EFILESELECTORMODE::FILE) {
+			CallbackAndClose();
+		} else {
+			RZ_ERROR("FileSelectorPopupWindow::onFileClick - Operating in mode that is not supported {}", static_cast<int>(_mMode));
+		}
+	}
+
+	bool FileSelectorPopupWindow::MatchesExtension(const std::string& extension) {
+		if (_mExtensions.size() == 0) {
+			return true;
+		}
+
+		for (const std::string& ext : _mExtensions) {
+			if (ext == extension) {
+				return true;
+			}
+		}
+		return false;
 	}
 }

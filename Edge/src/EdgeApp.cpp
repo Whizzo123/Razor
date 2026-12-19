@@ -1,13 +1,13 @@
 #include <Razor.h>
 #include <Razor/EntryPoint.h>
 #include <algorithm>
+#include "Gui/FileSelectorPopupWindow.h"
 #include "Gui/IEditorWindow.h"
 #include "ProjectExplorer.h"
 #include "Gui/IEditorWindow.h"
 #include <Razor/Systems/RSCameraPass.h>
 #include "Project/ProjectBuilder.h"
 #include "Gui/NewProjectPopupWindow.h"
-#include "Gui/OpenProjectPopupWindow.h"
 #include "Gui/EditorLayout.h"
 
 
@@ -82,6 +82,7 @@ void Edge::Run()
 		Razor::RazorImGui::End();
 		if (CurrentPopup)
 		{
+			CurrentPopup->Open();
 			if (CurrentPopup->Draw() == false)
 			{
 				delete(CurrentPopup);
@@ -126,7 +127,17 @@ void Edge::CreateDockspace(const std::string& Title)
 			}
 			if (Razor::RazorImGui::MenuItem("Open Project"))
 			{
-				CurrentPopup = new EdgeEditor::OpenProjectPopupWindow(Storage);
+				Razor::FilePath startPath = Razor::FilePath(std::filesystem::current_path());
+				std::vector<std::string> ext = {".proj"};
+				CurrentPopup = new EdgeEditor::FileSelectorPopupWindow(
+					[this](Razor::FilePath path) {
+						Razor::FilePath projPath = path.ClearExtension();
+						Storage->SetProjectPath(projPath.ToString());
+					},
+					EdgeEditor::EFILESELECTORMODE::FILE,
+					startPath,
+					false,
+					ext);
 			}
 			if (Razor::RazorImGui::MenuItem("Save Project"))
 			{
