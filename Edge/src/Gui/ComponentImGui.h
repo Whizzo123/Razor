@@ -6,7 +6,7 @@ namespace EdgeEditor
 {
 	using ComponentDrawer = std::function<void(Razor::Ref<Razor::Entity> InEntity)>;
 
-	class AssetPickerPopupWindow;
+	class FileSelectorPopupWindow;
 
 	class ComponentImGui
 	{
@@ -15,7 +15,7 @@ namespace EdgeEditor
 		* Function for drawing all components on an entity
 		*/
 		static void DrawComponents(Razor::Ref<Razor::Entity> InEntity);
-		static void SetAssetPickerPopup(Razor::Ref<AssetPickerPopupWindow> InPopup);
+		static void SetAssetPickerPopup(Razor::Ref<FileSelectorPopupWindow> InPopup);
 	private:
 		/*
 		* Function for registering all drawers must be called first before calling DrawComponents
@@ -31,7 +31,7 @@ namespace EdgeEditor
 		static void DrawTextComponent(Razor::Ref<Razor::Entity> InEntity);
 	private:
 		static std::unordered_map<std::string, ComponentDrawer> _ComponentDrawers;
-		static Razor::Ref<AssetPickerPopupWindow> _mAssetPickerPopup;
+		static Razor::Ref<FileSelectorPopupWindow> _mAssetPickerPopup;
 	};
 }
 

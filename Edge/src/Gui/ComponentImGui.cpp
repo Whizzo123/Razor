@@ -1,11 +1,11 @@
 #include "ComponentImGui.h"
-#include "AssetPickerPopupWindow.h"
+#include "FileSelectorPopupWindow.h"
 
 namespace EdgeEditor
 {
 	std::unordered_map<std::string, ComponentDrawer> ComponentImGui::_ComponentDrawers = RegisterDrawers();
 
-	Razor::Ref<AssetPickerPopupWindow> ComponentImGui::_mAssetPickerPopup = nullptr;
+	Razor::Ref<FileSelectorPopupWindow> ComponentImGui::_mAssetPickerPopup = nullptr;
 
 	std::unordered_map<std::string, ComponentDrawer> ComponentImGui::RegisterDrawers()
 	{
@@ -29,7 +29,7 @@ namespace EdgeEditor
 		}
 	}
 
-	void ComponentImGui::SetAssetPickerPopup(Razor::Ref<AssetPickerPopupWindow> InPopup)
+	void ComponentImGui::SetAssetPickerPopup(Razor::Ref<FileSelectorPopupWindow> InPopup)
 	{
 		_mAssetPickerPopup = InPopup;
 	}
@@ -75,17 +75,23 @@ namespace EdgeEditor
 				{
 					if (_mAssetPickerPopup == nullptr)
 					{
-						_mAssetPickerPopup = Razor::CreateRef<AssetPickerPopupWindow>("C:/Sandbox/Razor/Sandbox/assets");
+						Razor::FilePath startPath = Razor::FilePath(std::filesystem::current_path());
+						std::vector<std::string> ext = {".model"};
+						_mAssetPickerPopup = Razor::CreateRef<FileSelectorPopupWindow>([&mesh](Razor::FilePath path) {
+								mesh.mKey = Razor::AssetKey{ path.ToString()};
+							},
+							EdgeEditor::EFILESELECTORMODE::FILE,
+							startPath,
+							false,
+							ext);
+						
 					}
 				}
 				if (_mAssetPickerPopup)
 				{
-					if (_mAssetPickerPopup->Draw() == false)
-					{
-						if (_mAssetPickerPopup->GetSelectedAssetPath() != mesh.mKey.GetKey())
-						{
-							mesh.mKey = Razor::AssetKey{ _mAssetPickerPopup->GetSelectedAssetPath()};
-						}
+					_mAssetPickerPopup->Open();
+					if(!_mAssetPickerPopup->Draw()) {
+						_mAssetPickerPopup->Close();
 						_mAssetPickerPopup = nullptr;
 					}
 				}
@@ -288,17 +294,22 @@ namespace EdgeEditor
 				{
 					if (_mAssetPickerPopup == nullptr)
 					{
-						_mAssetPickerPopup = Razor::CreateRef<AssetPickerPopupWindow>(Razor::Engine::Get().GetAssetDirectory()->GetRootFolder());
+						Razor::FilePath startPath = Razor::FilePath(std::filesystem::current_path());
+						std::vector<std::string> ext = {".ttf"};
+						_mAssetPickerPopup = Razor::CreateRef<FileSelectorPopupWindow>([&text](Razor::FilePath path) {
+								text.mFontKey = Razor::AssetKey{ path.ToString()};
+							},
+							EdgeEditor::EFILESELECTORMODE::FILE,
+							startPath,
+							false,
+							ext);
+						_mAssetPickerPopup->Open();
 					}
 				}
 				if (_mAssetPickerPopup)
 				{
-					if (_mAssetPickerPopup->Draw() == false)
-					{
-						if (_mAssetPickerPopup->GetSelectedAssetPath() != text.mFontKey.GetKey())
-						{
-							text.mFontKey = Razor::AssetKey{ _mAssetPickerPopup->GetSelectedAssetPath()};
-						}
+					if(!_mAssetPickerPopup->Draw()) {
+						_mAssetPickerPopup->Close();
 						_mAssetPickerPopup = nullptr;
 					}
 				}

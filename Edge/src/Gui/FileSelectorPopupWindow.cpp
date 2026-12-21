@@ -5,7 +5,7 @@ namespace EdgeEditor {
     static constexpr const char* POPUP_NAME = "File Selector";
 
     FileSelectorPopupWindow::FileSelectorPopupWindow(CallbackFunc callback, EFILESELECTORMODE mode, const Razor::FilePath& startDirectory, bool bIsLockedToStartDirectory, const std::vector<std::string>& extensions)
-		: _mCallback(callback), _mMode(mode), _mExtensions(extensions) {
+		: _mbIsOpen(false), _mCallback(callback), _mMode(mode), _mExtensions(extensions) {
 
 		if (bIsLockedToStartDirectory) {
         	_mSearchStack.push(Razor::FilePath(std::filesystem::current_path()));
