@@ -7,7 +7,6 @@
 namespace EdgeEditor
 {
 	struct EditorStorage;
-	class FileSelectorPopupWindow;
 
 	class Inspector : public IEditorWindow
 	{
@@ -26,7 +25,6 @@ namespace EdgeEditor
 
 	private:
 		Razor::Ref<EditorStorage> Storage;
-		Razor::Ref<FileSelectorPopupWindow> _mAssetPickerPopup = nullptr;
 	};
 }
 

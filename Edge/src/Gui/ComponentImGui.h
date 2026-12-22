@@ -15,7 +15,6 @@ namespace EdgeEditor
 		* Function for drawing all components on an entity
 		*/
 		static void DrawComponents(Razor::Ref<Razor::Entity> InEntity);
-		static void SetAssetPickerPopup(Razor::Ref<FileSelectorPopupWindow> InPopup);
 	private:
 		/*
 		* Function for registering all drawers must be called first before calling DrawComponents
@@ -30,8 +29,11 @@ namespace EdgeEditor
 		static void DrawCollisionComponent(Razor::Ref<Razor::Entity> InEntity);
 		static void DrawTextComponent(Razor::Ref<Razor::Entity> InEntity);
 	private:
+		static void InitPicker(std::vector<std::string> ext, Razor::AssetKey* keyPtr);
+		static void DrawPicker();
+
 		static std::unordered_map<std::string, ComponentDrawer> _ComponentDrawers;
-		static Razor::Ref<FileSelectorPopupWindow> _mAssetPickerPopup;
+		static Razor::Scope<FileSelectorPopupWindow> _mAssetPickerPopup;
 	};
 }
 
