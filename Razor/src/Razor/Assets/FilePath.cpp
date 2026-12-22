@@ -14,7 +14,7 @@ namespace Razor
 		Sanitize(_mPath);
 	}
 
-	FilePath::FilePath(FilePath& other)
+	FilePath::FilePath(const FilePath& other)
 		: _mPath(other._mPath) {
 	}
 

@@ -13,7 +13,7 @@ namespace Razor
 	public:
 		FilePath();
 		FilePath(const std::string& path);
-		FilePath(FilePath& other);
+		FilePath(const FilePath& other);
 		~FilePath();
 
 		FilePath RemoveFromPath(FilePath path) const;
