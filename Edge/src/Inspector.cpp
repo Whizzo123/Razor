@@ -14,7 +14,7 @@ namespace EdgeEditor
 
 	Inspector::Inspector(Razor::Ref<EditorStorage> Storage) : Storage(Storage)
 	{
-		ComponentImGui::SetAssetPickerPopup(_mAssetPickerPopup);
+
 	}
 
 	void Inspector::Render()

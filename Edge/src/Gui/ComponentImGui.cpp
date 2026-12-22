@@ -1,11 +1,11 @@
 #include "ComponentImGui.h"
-#include "AssetPickerPopupWindow.h"
+#include "FileSelectorPopupWindow.h"
 
 namespace EdgeEditor
 {
 	std::unordered_map<std::string, ComponentDrawer> ComponentImGui::_ComponentDrawers = RegisterDrawers();
 
-	Razor::Ref<AssetPickerPopupWindow> ComponentImGui::_mAssetPickerPopup = nullptr;
+	Razor::Scope<FileSelectorPopupWindow> ComponentImGui::_mAssetPickerPopup = nullptr;
 
 	std::unordered_map<std::string, ComponentDrawer> ComponentImGui::RegisterDrawers()
 	{
@@ -27,11 +27,6 @@ namespace EdgeEditor
 		{
 			drawer(InEntity);
 		}
-	}
-
-	void ComponentImGui::SetAssetPickerPopup(Razor::Ref<AssetPickerPopupWindow> InPopup)
-	{
-		_mAssetPickerPopup = InPopup;
 	}
 
 	void ComponentImGui::DrawTransform(Razor::Ref<Razor::Entity> InEntity)
@@ -75,20 +70,11 @@ namespace EdgeEditor
 				{
 					if (_mAssetPickerPopup == nullptr)
 					{
-						_mAssetPickerPopup = Razor::CreateRef<AssetPickerPopupWindow>("C:/Sandbox/Razor/Sandbox/assets");
+						Razor::AssetKey* keyPtr = &mesh.mKey;
+						InitPicker({".model"}, keyPtr);
 					}
 				}
-				if (_mAssetPickerPopup)
-				{
-					if (_mAssetPickerPopup->Draw() == false)
-					{
-						if (_mAssetPickerPopup->GetSelectedAssetPath() != mesh.mKey.GetKey())
-						{
-							mesh.mKey = Razor::AssetKey{ _mAssetPickerPopup->GetSelectedAssetPath()};
-						}
-						_mAssetPickerPopup = nullptr;
-					}
-				}
+				DrawPicker();
 				if(Razor::RazorImGui::Button("Remove Component", {200.0f, 30.0f}))
 				{
 					InEntity->RemoveComponent<Razor::Mesh>();
@@ -288,20 +274,11 @@ namespace EdgeEditor
 				{
 					if (_mAssetPickerPopup == nullptr)
 					{
-						_mAssetPickerPopup = Razor::CreateRef<AssetPickerPopupWindow>(Razor::Engine::Get().GetAssetDirectory()->GetRootFolder());
+						Razor::AssetKey* keyPtr = &text.mFontKey;
+						InitPicker({".ttf"}, keyPtr);
 					}
 				}
-				if (_mAssetPickerPopup)
-				{
-					if (_mAssetPickerPopup->Draw() == false)
-					{
-						if (_mAssetPickerPopup->GetSelectedAssetPath() != text.mFontKey.GetKey())
-						{
-							text.mFontKey = Razor::AssetKey{ _mAssetPickerPopup->GetSelectedAssetPath()};
-						}
-						_mAssetPickerPopup = nullptr;
-					}
-				}
+				DrawPicker();
 
 				Razor::Ref<float[]> color = Razor::CreateRef<float[]>(3);
 				color[0] = text.mColor.X;
@@ -315,6 +292,28 @@ namespace EdgeEditor
 				{
 					InEntity->RemoveComponent<Razor::Text>();
 				}
+			}
+		}
+	}
+
+	void ComponentImGui::InitPicker(std::vector<std::string> ext, Razor::AssetKey* keyPtr) {
+		Razor::FilePath startPath = Razor::FilePath(Razor::Engine::Get().GetAssetDirectory()->GetRootFolder());
+		_mAssetPickerPopup = Razor::CreateScope<FileSelectorPopupWindow>([startPath, keyPtr](Razor::FilePath path) {
+				path = path.RemoveFromPath(startPath);
+				*keyPtr = Razor::AssetKey{ path.ToString()};
+			},
+			EdgeEditor::EFILESELECTORMODE::FILE,
+			startPath,
+			false,
+			ext);
+		_mAssetPickerPopup->Open();
+	}
+
+	void ComponentImGui::DrawPicker() {
+		if (_mAssetPickerPopup) {
+			if(!_mAssetPickerPopup->Draw()) {
+				_mAssetPickerPopup->Close();
+				_mAssetPickerPopup = nullptr;
 			}
 		}
 	}

@@ -1,12 +1,12 @@
 #pragma once
 
+#include "Gui/FileSelectorPopupWindow.h"
 #include "Gui/IEditorWindow.h"
 #include "Razor.h"
 
 namespace EdgeEditor
 {
 	struct EditorStorage;
-	class AssetPickerPopupWindow;
 
 	class Inspector : public IEditorWindow
 	{
@@ -25,7 +25,6 @@ namespace EdgeEditor
 
 	private:
 		Razor::Ref<EditorStorage> Storage;
-		Razor::Ref<AssetPickerPopupWindow> _mAssetPickerPopup = nullptr;
 	};
 }
 
