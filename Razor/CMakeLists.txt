@@ -145,7 +145,7 @@ endif()
 
 # Post-build: copy Razor .so + Coral.Managed DLL to Edge output dir
 set(EDGE_OUTPUT_DIR "${CMAKE_SOURCE_DIR}/bin/${OUTPUT_SUFFIX}/Edge")
-set(CORAL_BUILD_DIR "${CMAKE_BINARY_DIR}/Razor/vendor/Coral/cmake")
+set(CORAL_BUILD_DIR "${CMAKE_SOURCE_DIR}/Razor/vendor/Coral/Build/$<CONFIG>")
 set(IMGUIZMO_BUILD_EXAMPLE OFF CACHE BOOL "" FORCE)
 
 add_custom_command(TARGET Razor POST_BUILD

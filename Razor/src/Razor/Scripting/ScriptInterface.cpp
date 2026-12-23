@@ -2,7 +2,6 @@
 #include "ScriptEngine.h"
 #include "ScriptGlue.h"
 #include "../Log.h"
-#include <Coral/HostInstance.hpp>
 #include <filesystem>
 
 namespace Razor
