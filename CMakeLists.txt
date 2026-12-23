@@ -123,7 +123,7 @@ add_subdirectory(Razor/vendor/Glad)
 add_subdirectory(Razor/vendor/yaml-cpp)
 add_subdirectory(Razor/vendor/JoltPhysics/Build)
 add_subdirectory(Razor/vendor/assimp)
-add_subdirectory(Razor/vendor/Coral)
+add_subdirectory(Razor/vendor/Coral/cmake)
 add_subdirectory(Razor/vendor/ImGuizmo)
 
 # FreeType: use submodule if initialized, otherwise fall back to system package

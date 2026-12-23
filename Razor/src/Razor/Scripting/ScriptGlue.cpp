@@ -1,5 +1,4 @@
 #include "ScriptGlue.h"
-#include <Coral/HostInstance.hpp>
 #include "../Log.h"
 #include "../Engine.h"
 #include "../Scene/Scene.h"
@@ -9,6 +8,7 @@
 #include "ScriptInterface.h"
 #include "../IO/RazorIO.h"
 #include "../Renderer/Font/Text.h"
+#include <Coral/Assembly.hpp>
 
 #if defined(_MSC_VER)
     #define RAZOR_CALL __cdecl

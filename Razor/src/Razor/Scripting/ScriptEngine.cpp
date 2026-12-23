@@ -81,7 +81,21 @@ namespace Razor
 
 			for (Coral::FieldInfo& Field : Type.GetFields())
 			{
-				Class->m_Fields[Field.GetName()] = { Field.GetType().GetFullName(), Field.GetName()};
+				Coral::String typeName = Field.GetType().GetFullName();
+				/* Reflection gives no FullName for function pointer fields (e.g. Coral internal
+				 * calls), so Coral returns a null string. Converting it to std::string would
+				 * segfault in strlen, so skip these fields. https://learn.microsoft.com/en-in/dotnet/core/compatibility/reflection/8.0/function-pointer-reflection
+				*/
+				if (typeName.Data() == nullptr) {
+					continue;
+				}
+
+				Coral::String name = Field.GetName();
+				std::string fieldName = name;
+				Class->m_Fields[fieldName] = { std::string(typeName), fieldName };
+
+				Coral::String::Free(name);
+				Coral::String::Free(typeName);
 			}
 		}
 
