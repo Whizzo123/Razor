@@ -17,6 +17,8 @@ All libraries required for this project are included as submodules in Razor/vend
 
 After cloning run ``git submodule update --init --recursive to download them.``
 
+Both Linux and Windows are supported however main development is done primarily on Linux so it is most stable.
+
 ## Current State
 
 The engine is still very much in it's infancy stage however you can:
@@ -25,6 +27,14 @@ The engine is still very much in it's infancy stage however you can:
 - Script your own systems to act on components
 - Run the game scene within the editor
 - Build the project and run as it's own executable
+
+### Before creating project
+
+![Empty project view](images/empty_project.png)
+
+### After opening Sandbox project
+
+![Sandbox project view](images/sandbox_project.png)
 
 ## Performance Logging
 Under scripts/ you'll find a profile.sh that can be ran in order to record CPU time for different processes and then have it generated into a Flamegraph the scripts stackcollapse-perf.pl and flamegraph.pl come from the flamegraph repository here https://github.com/brendangregg/flamegraph .
