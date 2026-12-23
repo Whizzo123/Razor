@@ -40,6 +40,7 @@ documentation/
 obj/
 Binaries/
 build/
+SDK/
 
 !vendor/
 
