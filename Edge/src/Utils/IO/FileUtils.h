@@ -54,7 +54,6 @@ namespace EdgeEditor
 			for (const std::filesystem::directory_entry& DirectoryEntry : std::filesystem::directory_iterator(directory))
 			{
 				const std::filesystem::path& filePath = DirectoryEntry.path();
-				bool bIsDirectory = DirectoryEntry.is_directory();
 				Razor::FilePath pathToAdd =  Razor::FilePath(filePath.string());
 				fileNames.push_back(pathToAdd);
 			}
