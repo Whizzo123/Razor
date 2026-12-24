@@ -19,7 +19,8 @@ namespace EdgeEditor
 		}
 		ProjectExplorer(Razor::Ref<EditorStorage> Storage) : Storage(Storage), _mRootPath("")
 		{
-			
+			_mFolderTexture = Razor::TextureReader::CreateTexture("folder.png");
+			_mFileTexture = Razor::TextureReader::CreateTexture("file.png");
 		}
 
 		virtual ~ProjectExplorer() override = default;
@@ -36,6 +37,8 @@ namespace EdgeEditor
 		std::stack<std::string> _mSearchStack;
 		std::string _mRootPath;
 		std::vector<Razor::FilePath> _mFiles;
+		unsigned int _mFolderTexture;
+		unsigned int _mFileTexture;
 	};
 }
 

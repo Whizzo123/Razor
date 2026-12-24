@@ -280,9 +280,9 @@ ImGuiViewport& RazorImGui::GetViewport(unsigned int ID)
 		return ImGui::TableNextColumn();
 	}
 
-	bool RazorImGui::ImageButton(void* TextureID, const Vector2& Size, const Vector2& UV0, const Vector2& UV1, [[maybe_unused]] int Framepadding, const Vector4& BgColor, const Vector4& TintColor)
+	bool RazorImGui::ImageButton(std::string name, void* TextureID, const Vector2& Size, const Vector2& UV0, const Vector2& UV1, [[maybe_unused]] int Framepadding, const Vector4& BgColor, const Vector4& TintColor)
 	{
-		return ImGui::ImageButton("", TextureID, ToImVec2(Size), ToImVec2(UV0), ToImVec2(UV1), ToImVec4(BgColor), ToImVec4(TintColor));
+		return ImGui::ImageButton(name.c_str(), TextureID, ToImVec2(Size), ToImVec2(UV0), ToImVec2(UV1), ToImVec4(BgColor), ToImVec4(TintColor));
 	}
 	Vector2 RazorImGui::GetViewportPos(unsigned int Id)
 	{
@@ -376,6 +376,14 @@ ImGuiViewport& RazorImGui::GetViewport(unsigned int ID)
 
 	bool RazorImGui::IsAnyItemHovered() {
 		return ImGui::IsAnyItemHovered();
+	}
+
+	void RazorImGui::SetColorProperty(UIColorProperty property, Vector4 color) {
+		ImGui::PushStyleColor(static_cast<ImGuiCol>(property), ToImVec4(color));
+	}
+
+	void RazorImGui::RemoveColorProperties(int count) {
+		ImGui::PopStyleColor(count);
 	}
 
 }

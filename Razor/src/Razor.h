@@ -30,3 +30,4 @@
 #include "Razor/Utils/RazorMaths.h"
 #include "Razor/ImGuizmo/TransformGuizmo.h"
 #include "Razor/ImGuizmo/GuizmoContext.h"
+#include "Razor/TextureReader.h"

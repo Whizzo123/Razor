@@ -9,7 +9,7 @@ namespace Razor
 
 	struct Vector2;
 	struct Vector3;
-	struct Vector4;
+	class Vector4;
 	struct ModelInfo;
 
 	// ====== Error API ======

@@ -53,7 +53,7 @@ namespace EdgeEditor
 		}
 		if (Razor::RazorImGui::Button("Import", Razor::Vector2(100.0f, 50.0f)))
 		{
-			OpenFile();
+			/* Open import menu */
 		}
 		if (Razor::RazorImGui::Button("Back", Razor::Vector2(100.0f, 50.0f)))
 		{
@@ -61,6 +61,7 @@ namespace EdgeEditor
 			{
 				_mSearchStack.pop();
 			}
+			_mFiles = CollectFilesInDirectory(_mSearchStack.top());
 		}
 		Razor::RazorImGui::End();
 	}
@@ -68,7 +69,11 @@ namespace EdgeEditor
 	void ProjectExplorer::DrawFileGui(const Razor::FilePath& entry)
 	{
 		void* ButtonImage = 0;
-		if (Razor::RazorImGui::ImageButton(ButtonImage, Razor::Vector2(100.0f, 100.0f)))
+		unsigned int texture = entry.IsDir() ? _mFolderTexture : _mFileTexture;
+		Razor::RazorImGui::SetColorProperty(Razor::UIColorProperty::Button, Razor::Vector4(0.0f, 0.0f, 0.0f, 0.0f));
+		Razor::RazorImGui::SetColorProperty(Razor::UIColorProperty::ButtonHovered, Razor::Vector4(1.0f, 1.0f, 1.0f, 0.10f));
+		Razor::RazorImGui::SetColorProperty(Razor::UIColorProperty::ButtonActive, Razor::Vector4(1.0f, 1.0f, 1.0f, 0.20f));
+		if (Razor::RazorImGui::ImageButton(entry.ToString(), (void*)(intptr_t)texture, Razor::Vector2(100.0f, 100.0f)))
 		{
 			if (!entry.IsDir())
 			{
@@ -78,88 +83,16 @@ namespace EdgeEditor
 			{
 				_mSearchStack.push(entry);
 				_mFiles = CollectFilesInDirectory(_mSearchStack.top());
+				Razor::RazorImGui::RemoveColorProperties(3);
+				return;
 			}
 		}
+		Razor::RazorImGui::RemoveColorProperties(3);
 		Razor::FilePath path = entry.RemoveFromPath(Razor::FilePath(_mSearchStack.top()));
 		Razor::RazorImGui::Text(static_cast<std::string>(path).c_str());
 	}
 
-	// TODO this is windows only will want a linux version too should probably be hidden behind a platform generic interface
-	void ProjectExplorer::OpenFile()
-	{
 	
-		#ifdef RZ_PLATFORM_WINDOWS
-		IFileDialog* FileDialogPtr = nullptr;
-		HRESULT Result = CoCreateInstance(CLSID_FileOpenDialog, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&FileDialogPtr));
-
-		if (SUCCEEDED(Result))
-		{
-			IFileDialogEvents* EventsPtr = nullptr;
-			Result = CDialogEventHandler_CreateInstance(IID_PPV_ARGS(&EventsPtr));
-			if (SUCCEEDED(Result))
-			{
-				DWORD DWCookie;
-				Result = FileDialogPtr->Advise(EventsPtr, &DWCookie);
-				if (SUCCEEDED(Result))
-				{
-					DWORD DWFlags;
-					Result = FileDialogPtr->GetOptions(&DWFlags);
-					if (SUCCEEDED(Result))
-					{
-						Result = FileDialogPtr->SetOptions(DWFlags | FOS_FORCEFILESYSTEM);
-						if (SUCCEEDED(Result))
-						{
-							// Set the file types to display only. 
-							// Notice that this is a 1-based array.
-							Result = FileDialogPtr->SetFileTypes(ARRAYSIZE(c_rgSaveTypes), c_rgSaveTypes);
-							if (SUCCEEDED(Result))
-							{
-								// Set the selected file type index to Word Docs for this example.
-								//if we ever want this functionality hr = pfd->SetFileTypeIndex(INDEX_WORDDOC);
-								if (SUCCEEDED(Result))
-								{
-									// Set the default extension to be ".doc" file.
-									//if we ever want this functionality Result = FileDialogPtr->SetDefaultExtension(L"doc;docx");
-									if (SUCCEEDED(Result))
-									{
-										// Show the dialog
-										Result = FileDialogPtr->Show(NULL);
-										if (SUCCEEDED(Result))
-										{
-											// Obtain the result once the user clicks 
-											// the 'Open' button.
-											// The result is an IShellItem object.
-											IShellItem* psiResult;
-											Result = FileDialogPtr->GetResult(&psiResult);
-											if (SUCCEEDED(Result))
-											{
-												// We are just going to print out the 
-												// name of the file for sample sake.
-												PWSTR pszFilePath = NULL;
-												Result = psiResult->GetDisplayName(SIGDN_FILESYSPATH,
-													&pszFilePath);
-												if (SUCCEEDED(Result))
-												{
-													std::wstring ws = std::wstring(pszFilePath);
-													SaveModelToProject(std::string(ws.begin(), ws.end()));
-													CoTaskMemFree(pszFilePath);
-												}
-												psiResult->Release();
-											}
-										}
-									}
-								}
-							}
-						}
-					}
-				}
-			}
-		}
-		#endif
-		#ifdef RZ_PLATFORM_LINUX
-
-		#endif
-	}
 
 	bool ProjectExplorer::SaveModelToProject(const std::string& Name)
 	{
