@@ -28,7 +28,6 @@ namespace EdgeEditor
 		void Render() override;
 		void Refresh(const std::string& path);
 	private:
-		std::vector<Razor::FilePath> GrabFiles(const std::string& Path);
 		void DrawFileGui(const Razor::FilePath& FileName);
 		void OpenFile();
 		bool SaveModelToProject(const std::string& Name);
@@ -36,6 +35,7 @@ namespace EdgeEditor
 		Razor::Ref<EditorStorage> Storage;
 		std::stack<std::string> _mSearchStack;
 		std::string _mRootPath;
+		std::vector<Razor::FilePath> _mFiles;
 	};
 }
 

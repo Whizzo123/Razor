@@ -45,4 +45,25 @@ namespace EdgeEditor
         }
         return ret;
     }
+
+    static std::vector<Razor::FilePath> CollectFilesInDirectory(const Razor::FilePath& directory) {
+        std::vector<Razor::FilePath> fileNames;
+
+		try
+		{
+			for (const std::filesystem::directory_entry& DirectoryEntry : std::filesystem::directory_iterator(directory))
+			{
+				const std::filesystem::path& filePath = DirectoryEntry.path();
+				bool bIsDirectory = DirectoryEntry.is_directory();
+				Razor::FilePath pathToAdd =  Razor::FilePath(filePath.string());
+				fileNames.push_back(pathToAdd);
+			}
+		}
+		catch (const std::filesystem::filesystem_error& e)
+		{
+			RZ_ERROR("FileSelectorPopupWindow::GrabFiles -> Failed to iterate directory '{0}': {1}", static_cast<std::string>(directory), e.what());
+		}
+
+		return fileNames;
+    }
 }

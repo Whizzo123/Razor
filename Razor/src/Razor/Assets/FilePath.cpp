@@ -94,4 +94,14 @@ namespace Razor
 		return FilePath(newPath);
 	}
 
+	std::string FilePath::Extension() const {
+		std::string newPath = _mPath;
+		std::string ext = "";
+		size_t pos = newPath.find_last_of('.');
+		if (pos != std::string::npos) {
+			ext = newPath.substr(pos, static_cast<std::string>(newPath).length() - pos + 1);
+		}
+		return ext;
+	}
+
 }

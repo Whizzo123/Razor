@@ -35,6 +35,7 @@ namespace EdgeEditor {
         CallbackFunc _mCallback;
         EFILESELECTORMODE _mMode;
         std::vector<std::string> _mExtensions;
+        std::vector<Razor::FilePath> _mFiles;
 
         const std::string _mEmptyString = "";
     };

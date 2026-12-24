@@ -44,6 +44,7 @@ namespace Razor
 
 		bool HasExtension(const std::string& ext) const;
 		FilePath ClearExtension() const;
+		std::string Extension() const;
 
 		std::string GetName() const;
 

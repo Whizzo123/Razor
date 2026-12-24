@@ -1,5 +1,6 @@
 #include "ProjectExplorer.h"
 #include <filesystem>
+#include "Utils/IO/FileUtils.h"
 
 #ifdef RZ_PLATFORM_WINDOWS
 #include <direct.h>
@@ -42,8 +43,8 @@ namespace EdgeEditor
 				Razor::RazorImGui::End();
 				return;
 			}
-			std::vector<Razor::FilePath> fileNames = GrabFiles(_mSearchStack.top());
-			for (const Razor::FilePath& entry : fileNames)
+			
+			for (const Razor::FilePath& entry : _mFiles)
 			{
 				Razor::RazorImGui::TableNextColumn();
 				DrawFileGui(entry);
@@ -64,31 +65,6 @@ namespace EdgeEditor
 		Razor::RazorImGui::End();
 	}
 
-	std::vector<Razor::FilePath> ProjectExplorer::GrabFiles(const std::string & Path)
-	{
-		std::vector<Razor::FilePath> fileNames;
-
-		struct stat sb;
-		// TODO verify that Path is actually a path to a file otherwise we will throw here 
-		try 
-		{
-		for (const std::filesystem::directory_entry& DirectoryEntry : std::filesystem::directory_iterator(Path))
-		{
-			std::filesystem::path filePath = DirectoryEntry.path();
-			std::string fileName = filePath.string();
-			Razor::FilePath path(fileName);
-			fileNames.push_back({ path });
-		}
-		} catch (std::filesystem::filesystem_error err) {
-			char buffer[512];
-			buffer[0] = '\0';
-			getcwd(&buffer[0], 512);
-			RZ_ERROR("ProjectExplorer::GrabFiles -> Threw file system error path was {0}, current working directory is {1}, err: {2}", Path, buffer, err.what());
-		}
-
-		return fileNames;
-	}
-
 	void ProjectExplorer::DrawFileGui(const Razor::FilePath& entry)
 	{
 		void* ButtonImage = 0;
@@ -101,6 +77,7 @@ namespace EdgeEditor
 			else
 			{
 				_mSearchStack.push(entry);
+				_mFiles = CollectFilesInDirectory(_mSearchStack.top());
 			}
 		}
 		Razor::FilePath path = entry.RemoveFromPath(Razor::FilePath(_mSearchStack.top()));
@@ -203,6 +180,7 @@ namespace EdgeEditor
 			_mSearchStack.pop();
 		}
 		_mSearchStack.push(_mRootPath);
+		_mFiles = CollectFilesInDirectory(_mSearchStack.top());
 	}
 }
 
