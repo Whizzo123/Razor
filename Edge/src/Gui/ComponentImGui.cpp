@@ -116,11 +116,9 @@ namespace EdgeEditor
 						if (type == Razor::ScriptFieldType::String)
 						{
 							std::string value = field.GetValue<std::string>();
-							char buffer[256];
-							strncpy(buffer, value.c_str(), sizeof(buffer));
-							if (Razor::RazorImGui::InputText(field.Field.Name.c_str(), buffer, sizeof(buffer)))
+							if (Razor::RazorImGui::InputText(field.Field.Name.c_str(), &value))
 							{
-								field.SetValue<std::string>(std::string(buffer));
+								field.SetValue<std::string>(value);
 							}
 						}
 						else if (type == Razor::ScriptFieldType::Int)
@@ -261,11 +259,10 @@ namespace EdgeEditor
 			Razor::Text& text = InEntity->GetComponent<Razor::Text>();
 			if (Razor::RazorImGui::CollapsingHeader("Text"))
 			{
-				char buffer[256];
-				strncpy(buffer, text.GetText().c_str(), sizeof(buffer));
-				if (Razor::RazorImGui::InputText("Content", buffer, sizeof(buffer)))
+				std::string value = text.GetText();
+				if (Razor::RazorImGui::InputText("Content", &value))
 				{
-					text.SetText(buffer);
+					text.SetText(value);
 				}
 			
 				Razor::RazorImGui::Text(text.mFontKey.GetKey().c_str());

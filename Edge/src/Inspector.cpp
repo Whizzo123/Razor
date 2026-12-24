@@ -22,7 +22,7 @@ namespace EdgeEditor
 		Razor::Engine& Engine = Razor::Engine::Get();
 
 		bool bIsOpen;
-		Razor::RazorImGui::Begin("Inspector", &bIsOpen, Razor::RazorGuiWindowFlags_MenuBar);
+		Razor::RazorImGui::Begin("Inspector", &bIsOpen, Razor::RazorGuiWindowFlags::MenuBar);
 		Razor::RazorImGui::SetWindowSize(Razor::Vector2(200.0f, 200.0f));
 		Razor::RazorImGui::Text("Hello Inspector, %d", 123);
 

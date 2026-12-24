@@ -109,13 +109,13 @@ void Edge::CreateDockspace(const std::string& Title)
 {
 	bool bIsOpen;
 	bool bIsDockspaceOpen;
-	Razor::RazorGuiWindowFlags_ window_flags = Razor::RazorGuiWindowFlags_MenuBar | Razor::RazorGuiWindowFlags_NoDocking;
+	Razor::RazorGuiWindowFlags window_flags = Razor::RazorGuiWindowFlags::MenuBar | Razor::RazorGuiWindowFlags::NoDocking;
 	unsigned int viewportId = Razor::RazorImGui::GetMainViewport();
 	Razor::RazorImGui::SetNextWindowPos(Razor::RazorImGui::GetViewportPos(viewportId));
 	Razor::RazorImGui::SetNextWindowSize(Razor::RazorImGui::GetViewportSize(viewportId));
 	Razor::RazorImGui::SetNextWindowViewport(viewportId);
-	window_flags |= Razor::RazorGuiWindowFlags_NoTitleBar | Razor::RazorGuiWindowFlags_NoCollapse | Razor::RazorGuiWindowFlags_NoResize | Razor::RazorGuiWindowFlags_NoMove;
-	window_flags |= Razor::RazorGuiWindowFlags_NoBringToFrontOnFocus | Razor::RazorGuiWindowFlags_NoNavFocus;
+	window_flags |= Razor::RazorGuiWindowFlags::NoTitleBar | Razor::RazorGuiWindowFlags::NoCollapse | Razor::RazorGuiWindowFlags::NoResize | Razor::RazorGuiWindowFlags::NoMove;
+	window_flags |= Razor::RazorGuiWindowFlags::NoBringToFrontOnFocus | Razor::RazorGuiWindowFlags::NoNavFocus;
 	Razor::RazorImGui::Begin(Title.c_str(), &bIsDockspaceOpen, window_flags);
 	if (Razor::RazorImGui::BeginMainMenuBar())
 	{

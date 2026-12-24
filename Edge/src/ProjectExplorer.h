@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Gui/IEditorWindow.h"
+#include "Gui/Importer/MeshImporterPopup.h"
 #include "Gui/Layout/EditorWindowRegistry.h"
 #include "Razor.h"
 #include "EditorStorage.h"
@@ -13,11 +14,11 @@ namespace EdgeEditor
 	class ProjectExplorer : public IEditorWindow
 	{
 	public:
-		ProjectExplorer() 
+		ProjectExplorer() : _mMeshImporter([](){})
 		{
 			
 		}
-		ProjectExplorer(Razor::Ref<EditorStorage> Storage) : Storage(Storage), _mRootPath("")
+		ProjectExplorer(Razor::Ref<EditorStorage> Storage) : Storage(Storage), _mRootPath(""), _mMeshImporter([](){})
 		{
 			_mFolderTexture = Razor::TextureReader::CreateTexture("folder.png");
 			_mFileTexture = Razor::TextureReader::CreateTexture("file.png");
@@ -39,6 +40,7 @@ namespace EdgeEditor
 		std::vector<Razor::FilePath> _mFiles;
 		unsigned int _mFolderTexture;
 		unsigned int _mFileTexture;
+		MeshImporterPopup _mMeshImporter;
 	};
 }
 

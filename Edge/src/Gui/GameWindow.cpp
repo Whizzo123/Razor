@@ -36,7 +36,7 @@ namespace EdgeEditor
         Razor::Engine::Get().Render(_mGameBuffer->GetID(), _mGamePipelineConfig);
 
         bool bIsOpen;
-		Razor::RazorImGui::Begin("Game", &bIsOpen, Razor::RazorGuiWindowFlags_NoScrollbar);
+		Razor::RazorImGui::Begin("Game", &bIsOpen, Razor::RazorGuiWindowFlags::NoScrollbar);
 		bGameViewHovered = Razor::RazorImGui::IsWindowHovered();
 		_mViewportSize = Razor::Vector2(Razor::RazorImGui::GetContentRegionAvail().X, Razor::RazorImGui::GetContentRegionAvail().Y);
 		Razor::RazorImGui::Image(reinterpret_cast<void*>(_mGameBuffer->GetTexture()), Razor::Vector2(_mViewportSize.X, _mViewportSize.Y), Razor::Vector2(0, 1), Razor::Vector2(1, 0));

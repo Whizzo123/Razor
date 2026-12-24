@@ -33,7 +33,7 @@ namespace EdgeEditor
 	void ProjectExplorer::Render()
 	{
 		bool bIsOpen;
-		Razor::RazorImGui::Begin("Project Explorer", &bIsOpen, Razor::RazorGuiWindowFlags_MenuBar);
+		Razor::RazorImGui::Begin("Project Explorer", &bIsOpen, Razor::RazorGuiWindowFlags::MenuBar);
 		Razor::RazorImGui::SetWindowSize(Razor::Vector2(200.0f, 200.0f));
 		if (Razor::RazorImGui::BeginTable("FileTable", 4))
 		{
@@ -53,8 +53,9 @@ namespace EdgeEditor
 		}
 		if (Razor::RazorImGui::Button("Import", Razor::Vector2(100.0f, 50.0f)))
 		{
-			/* Open import menu */
+			_mMeshImporter.Open();
 		}
+		_mMeshImporter.Draw();
 		if (Razor::RazorImGui::Button("Back", Razor::Vector2(100.0f, 50.0f)))
 		{
 			if (_mSearchStack.size() > 1)

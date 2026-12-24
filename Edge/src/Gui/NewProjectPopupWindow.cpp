@@ -32,8 +32,8 @@ namespace EdgeEditor
 			}
 
 			_mFileSelector->Draw();
-
-			Razor::RazorImGui::InputText("Project Name", name, sizeof(name));
+			std::string name = "";
+			Razor::RazorImGui::InputText("Project Name", &name);
 			if (Razor::RazorImGui::Button("Create"))
 			{
 				Razor::FilePath projectPath = location + Razor::FilePath(name);

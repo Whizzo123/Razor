@@ -2,6 +2,8 @@
 #include "../Utils/Delegates.h"
 
 #include <imgui.h>
+#include <misc/cpp/imgui_stdlib.h>
+#include <misc/cpp/imgui_stdlib.cpp>
 #include "../../Platform/OpenGL/imgui_impl_opengl3.h"
 #include "../../Platform/OpenGL/imgui_impl_glfw.h"
 #include "../../Platform/OpenGL/OpenGLWindowProvider.h"
@@ -110,14 +112,14 @@ ImGuiViewport& RazorImGui::GetViewport(unsigned int ID)
 		ImGui::End();
 	}
 
-	void RazorImGui::SetNextWindowPos(Vector2 Pos)
+	void RazorImGui::SetNextWindowPos(Vector2 Pos, UICondition cond, Vector2 pivot)
 	{
-		ImGui::SetNextWindowPos(ToImVec2(Pos));
+		ImGui::SetNextWindowPos(ToImVec2(Pos), static_cast<ImGuiCond>(cond), ToImVec2(pivot));
 	}
 
-	void RazorImGui::SetNextWindowSize(Vector2 Size)
+	void RazorImGui::SetNextWindowSize(Vector2 Size, UICondition cond)
 	{
-		ImGui::SetNextWindowSize(ToImVec2(Size));
+		ImGui::SetNextWindowSize(ToImVec2(Size), static_cast<ImGuiCond>(cond));
 	}
 
 	void RazorImGui::SetNextWindowViewport(ImGuiID Id)
@@ -333,13 +335,9 @@ ImGuiViewport& RazorImGui::GetViewport(unsigned int ID)
 		return false;
 	}
 
-	bool RazorImGui::InputText(const char* label, char* buf, size_t bufSize)
+	bool RazorImGui::InputText(const char* label, std::string* str)
 	{
-		if (ImGui::InputText(label, buf, bufSize))
-		{
-			return true;
-		}
-		return false;
+		return ImGui::InputText(label, str);
 	}
 
 	bool RazorImGui::InputInt(const std::string& label, Ref<int> val)
@@ -382,8 +380,31 @@ ImGuiViewport& RazorImGui::GetViewport(unsigned int ID)
 		ImGui::PushStyleColor(static_cast<ImGuiCol>(property), ToImVec4(color));
 	}
 
+	void RazorImGui::SetStyleProperty(UIStyleProperty property, float val) {
+		ImGui::PushStyleVar(static_cast<ImGuiStyleVar>(property), val);
+	}
+	void RazorImGui::SetStyleProperty(UIStyleProperty property, Vector2 val) {
+		ImGui::PushStyleVar(static_cast<ImGuiStyleVar>(property), ToImVec2(val));
+	}
+
 	void RazorImGui::RemoveColorProperties(int count) {
 		ImGui::PopStyleColor(count);
 	}
 
+	void RazorImGui::RemoveStyleProperties(int count) {
+		ImGui::PopStyleVar(count);
+	}
+
+	Vector2 RazorImGui::GetMainViewportCenter() {
+		ImVec2 center = ImGui::GetMainViewport()->GetCenter();
+		return Vector2(center.x, center.y);
+	}
+
+	void RazorImGui::Separator(std::optional<std::string> text) {
+		if (text.has_value()) {
+			ImGui::SeparatorText(text.value().c_str());
+		} else {
+			ImGui::Separator();
+		}
+	}
 }
