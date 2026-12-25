@@ -25,6 +25,7 @@ namespace Razor
 	class IRenderer;
 	class Window;
 	class IWindowProvider;
+	class GuiDrawList;
 
 	enum RazorGuiWindowFlags
 	{
@@ -213,6 +214,7 @@ namespace Razor
 	// TODO API-CHANGE create seperate ImGUI opengl and dx11 api as shouldn't be having a Razor generic class containing a platform specific operation
 	class RAZOR_API RazorImGui
 	{
+
 	public:
 		RazorImGui() {}
 		~RazorImGui() {}
@@ -274,6 +276,10 @@ namespace Razor
 		static void RemoveStyleProperties(int count);
 		static Vector2 GetMainViewportCenter();
 		static void Separator(std::optional<std::string> text = std::nullopt);
+		static Vector2 GetCursorScreenPos();
+		static Vector2 CalcTextSize(std::string* str);
+		static void ShadeVertsLinearColorGradientKeepAlpha(GuiDrawList* drawList, int vertStartIdx, int vertEndIdx, Vector2 gradientP0, Vector2 gradientP1, Vector4 color0, Vector4 color1);
+		static void Dummy(Vector2 size);
 		
 	private:
 		static ImGuiViewport& GetViewport(unsigned int ID);

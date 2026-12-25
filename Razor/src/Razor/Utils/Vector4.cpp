@@ -1,4 +1,5 @@
 #include "Vector4.h"
+#include <algorithm>
 
 namespace Razor {
 
@@ -29,5 +30,12 @@ namespace Razor {
         _mElements[2] = Z;
         _mElements[3] = W;
         return &_mElements[0];
+    }
+
+    unsigned int Vector4::Pack() {
+        auto toByte = [](float v) {
+            return static_cast<unsigned int>(std::clamp(v, 0.0f, 255.0f) + 0.5f);
+        };
+        return (toByte(W) << 24) | (toByte(Z) << 16) | (toByte(Y) << 8) | toByte(X);
     }
 }

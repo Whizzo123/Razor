@@ -2,6 +2,7 @@
 #include "../Utils/Delegates.h"
 
 #include <imgui.h>
+#include <imgui_internal.h>
 #include <misc/cpp/imgui_stdlib.h>
 #include <misc/cpp/imgui_stdlib.cpp>
 #include "../../Platform/OpenGL/imgui_impl_opengl3.h"
@@ -10,6 +11,7 @@
 #include "../Log.h"
 #include "../Renderer/IRenderer.h"
 #include "../Window.h"
+#include "GuiDrawList.h"
 
 inline ImVec2 ToImVec2(const Razor::Vector2& Vec)
 {
@@ -406,5 +408,23 @@ ImGuiViewport& RazorImGui::GetViewport(unsigned int ID)
 		} else {
 			ImGui::Separator();
 		}
+	}
+
+	Vector2 RazorImGui::GetCursorScreenPos() {
+		ImVec2 vec = ImGui::GetCursorScreenPos();
+		return Vector2(vec.x, vec.y);
+	}
+
+	Vector2 RazorImGui::CalcTextSize(std::string* str) {
+		ImVec2 vec =  ImGui::CalcTextSize(str->c_str());
+		return Vector2(vec.x, vec.y);
+	}
+
+	void RazorImGui::ShadeVertsLinearColorGradientKeepAlpha(GuiDrawList* drawList, int vertStartIdx, int vertEndIdx, Vector2 gradientP0, Vector2 gradientP1, Vector4 color0, Vector4 color1) {
+		ImGui::ShadeVertsLinearColorGradientKeepAlpha(drawList->_mDrawList, vertStartIdx, vertEndIdx, ToImVec2(gradientP0), ToImVec2(gradientP1), color0.Pack(), color1.Pack());
+	}
+
+	void RazorImGui::Dummy(Vector2 size) {
+		ImGui::Dummy(ToImVec2(size));
 	}
 }

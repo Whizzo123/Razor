@@ -34,6 +34,7 @@ namespace EdgeEditor {
         void Close() override;
 
     private:
+        void Banner(unsigned int iconID);
         void PushTheme();
         void PopTheme();
 

@@ -15,6 +15,7 @@ namespace Razor {
 		void operator/=(const float rhs);
 		void Normalise();
 		float* Get();
+		unsigned int Pack();
 
 	private:
 		float _mElements[4];

@@ -40,7 +40,7 @@ namespace EdgeEditor {
             PopTheme();
             return false;
         }
-        //Banner(icon);
+        Banner(icon);
 
         MeshImportSettings& s = _mSettings;
 
@@ -111,29 +111,29 @@ namespace EdgeEditor {
         Razor::RazorImGui::RemoveStyleProperties(4);
     }
 
-    /*void MeshImporterPopup::Banner(unsigned int iconID)
+    void MeshImporterPopup::Banner(unsigned int iconID)
     {
-        ImDrawList* dl = ImGui::GetWindowDrawList();
-        const ImVec2 a = ImGui::GetCursorScreenPos();
-        const ImVec2 b(a.x + ImGui::GetContentRegionAvail().x, a.y + 72);
+        Razor::GuiDrawList drawList;
+        const Razor::Vector2 min = Razor::RazorImGui::GetCursorScreenPos();
+        const Razor::Vector2 max(min.X + Razor::RazorImGui::GetContentRegionAvail().X, min.Y + 72);
 
-        const int first = dl->VtxBuffer.Size;
-        dl->AddRectFilled(a, b, IM_COL32_WHITE, 16.0f);
-        ImGui::ShadeVertsLinearColorGradientKeepAlpha(dl, first, dl->VtxBuffer.Size,
-            a, b, IM_COL32(255, 180, 87, 255), IM_COL32(240, 96, 60, 255));
+        const int first = drawList.GetVtxBufferSize();
+        drawList.AddRectFilled(min, max, Razor::Vector4(255, 255, 255, 255), 16.0f);
+        Razor::RazorImGui::ShadeVertsLinearColorGradientKeepAlpha(&drawList, first, drawList.GetVtxBufferSize(), min, max, Razor::Vector4(255, 180, 87, 255), Razor::Vector4(240, 96, 60, 255));
 
         // centre the icon and title as one group
-        const char* text = "Import Mesh";
-        const ImVec2 textSize = ImGui::CalcTextSize(text);
+        std::string text = "Import Mesh";
+        const Razor::Vector2 textSize = Razor::RazorImGui::CalcTextSize(&text);
         const float iconWidth = iconID ? 53.0f : 0.0f; // allows for the PNG's empty margin
-        float x = a.x + (b.x - a.x - iconWidth - textSize.x) * 0.5f;
+        float x = min.X + (max.X - min.X - iconWidth - textSize.X) * 0.5f;
         if (icon)
+
         {
-            dl->AddImage(iconID, ImVec2(x, a.y + 4), ImVec2(x + 64, a.y + 68));
+            drawList.AddImage(iconID, Razor::Vector2(x, min.Y + 4), Razor::Vector2(x + 64, min.Y + 68));
             x += iconWidth;
         }
-        dl->AddText(ImVec2(x, a.y + (72 - textSize.y) * 0.5f), IM_COL32_WHITE, text);
-        ImGui::Dummy(ImVec2(0, 72));
-    }*/
+        drawList.AddText(Razor::Vector2(x, min.Y + (72 - textSize.Y) * 0.5f), Razor::Vector4(255, 255, 255, 255), &text);
+        Razor::RazorImGui::Dummy(Razor::Vector2(0, 72));
+    }
 
 }
