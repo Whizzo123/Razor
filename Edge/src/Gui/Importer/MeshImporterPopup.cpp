@@ -6,7 +6,7 @@ namespace EdgeEditor {
     static constexpr const char* POPUP_NAME = "Mesh Importer";
 
     MeshImporterPopup::MeshImporterPopup(MeshImporterCallbackFunc callback) : _mCallback(callback), _mbIsOpen(false) {
-        icon = Razor::TextureReader::CreateTexture("mesh.png");
+        icon = Razor::TextureReader::CreateTexture("mesh_white.png");
     }
 
     void MeshImporterPopup::Open() {
